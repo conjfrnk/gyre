@@ -181,7 +181,7 @@ In December 2026 other people published programs that number the turns of these 
 | [sheetwalk](https://github.com/musicowololo-source/sheetwalk) | .88 | .82 | .84 | .84 |
 | [turncount](https://github.com/YKZidan/turncount) | .86 | .72 | | |
 
-**On the 48 new marks** sheetwalk has all right, VOLUTA .98, ours and turncount .83, scrollturns .60, with the lookup of the table above. After fitting with tracks and our strings at 30,000 steps, all 48 agree after one shift.
+**On the 48 new marks** sheetwalk and scrollturns have all right, VOLUTA and ours .98, turncount .83, by the rule of the table above. Until December 29 this line gave scrollturns .60 and ours .83. Both were our mistakes. These marks lie where the surfaces of scrollturns begin, and we had counted the angle the wrong way there. Of our own numbers we had looked up only a part. After fitting with tracks and our strings at 30,000 steps, all 48 agree after one shift.
 
 The other sections of this page count ours by another rule: a point has a number only if a numbered layer lies on it. By that one they have .92 and .81 on PHercParis4, and .86 on the 22 mm and .84 on the whole of PHerc0332. It cannot be used for surfaces of others, so it is not in the table.
 
