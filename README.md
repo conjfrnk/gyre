@@ -1,6 +1,8 @@
-# Turn numbers
+# Gyre
 
-This program picks points on a scroll and counts the turns between them. It writes the counts as strings of points in `relative_windings.json` for `fit_spiral.py`. Nobody has to place the points by hand.
+*Turning and turning in the widening gyre* (W. B. Yeats)
+
+Gyre picks points on a rolled scroll and counts the turns between them. It writes the counts as strings of points in `relative_windings.json` for `fit_spiral.py`. Nobody has to place the points by hand.
 
 On one 5.5 mm section of PHercParis4 we checked the fit against 286 marks placed by hand. **With the team's default inputs the fit got 71% right without our strings and 96% with them, at the same settings.** The best setup we found without our strings got 82%. Each number is the mean of three starts at 30,000 steps. We allowed one shift for each of the 34 strings of marks.
 
