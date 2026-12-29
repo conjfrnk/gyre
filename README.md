@@ -2,21 +2,21 @@
 
 *Turning and turning in the widening gyre* (W. B. Yeats)
 
-Gyre picks points on a rolled scroll and counts the turns between them. It writes the counts as strings of points in `relative_windings.json` for `fit_spiral.py`. Nobody has to place the points by hand.
+Gyre counts the turns between points on the papyrus of a scanned scroll. It writes them to `relative_windings.json` for the team's spiral fit, and nobody has to place the points by hand. Gyre can also build surfaces from them, one tifxyz folder per turn. It needs the 8-bit scan, a surface mask, the center line and the winding direction, and it runs on the CPU.
 
-On one 5.5 mm section of PHercParis4 we checked the fit against 286 marks placed by hand. **With the team's default inputs the fit got 71% right without our strings and 96% with them, at the same settings.** The best setup we found without our strings got 82%. Each number is the mean of three starts at 30,000 steps. We allowed one shift for each of the 34 strings of marks.
+**In the spiral fit.** On one 5.5 mm section of PHercParis4 we checked the fit against 286 marks placed by hand. With the team's default inputs the fit got 71% right without our counts and **96% with them**, at the same settings. With half the samples and the fitter's own weight and point spacing, still without our counts, it got 82%. Each number is the mean of three starts at 30,000 steps. We allowed one shift for each of the 34 strings of marks. This addresses the team's [open problem](https://scrollprize.org/2026_open_problems) of automating relative winding annotations.
 
-[Try the ready-made files](ready-made) · [Use them in a fit](#use-them-in-the-spiral-fit) · [Check the scores with NumPy](evidence)
+**As surfaces, a first step.** One run over 82 mm of PHerc1667 made 884 cm² in 38 turns, 837 cm² of it connected. We held out one section until the program was frozen. There 68.7% of the published papyrus had our surface in the right place. On a second scroll, PHerc0332, it was 62% of each of two traced sheets. We had asked for 80%, so both tests failed. At twelve places of PHerc1667 drawn by lot, a public ink model finds 70% of the published ink on our surface. [Pictures and grades](#surfaces-from-the-counts)
+
+**Start here:** [Try the ready-made counts](ready-made) · [Run it yourself](#try-it) · [Use the counts in a fit](#use-them-in-the-spiral-fit) · [Download the surfaces](https://github.com/conjfrnk/gyre/releases) · [All tests, with the ones that failed](TESTS.md)
+
+The [ready-made counts](ready-made) cover five sections and all 73 mm of PHerc0332. `python evidence/check_tables.py` checks our fit scores with NumPy alone, without a scan. The counts for 82 mm of PHerc1667 are with the [surfaces](https://github.com/conjfrnk/gyre/releases).
+
+## What the counts do for the spiral fit
 
 ![Turns that four fits count along two strings of marks](pictures/long-strings.png)
 
-*PHercParis4, start 1 at 30,000 steps. Gray shows the counts people made on the two longest strings of marks. They counted 50 and 41 turns. “Nothing added” means tracks alone, which gave 57 and 46. “Turn numbers” means tracks with our strings, which gave 50 and 41. “More fibers” means the default inputs with more samples from the same machine traces. The [other inputs table](#other-inputs-on-phercparis4) includes the default inputs with our strings.*
-
-This addresses the team's [open problem](https://scrollprize.org/2026_open_problems) of automating relative winding annotations.
-
-Give it the 8-bit scan, a surface mask, the center line and the winding direction. It runs on the CPU and writes relative winding annotations as a VC3D point collection. The [ready-made files](ready-made) cover five sections and all 73 mm of PHerc0332. The five sections range from about 121,000 to 1.15 million distinct points.
-
-## What it does for the spiral fit
+*PHercParis4, start 1 at 30,000 steps. Gray shows the counts people made on the two longest strings of marks. They counted 50 and 41 turns. “Nothing added” means tracks alone, which gave 57 and 46. “Turn numbers” means tracks with our strings, which gave 50 and 41. “More fibers” means the default inputs with more samples from the same machine traces. The [other inputs table](TESTS.md#other-inputs-on-phercparis4) includes the default inputs with our strings.*
 
 We ran the team's fitter on 576 slices of each scroll, about 5.5 mm (5.4 mm on PHerc0211). In this table both sides used tracks, the same fields and a common spacing factor estimated from our strings. Neither used verified patches. For the second fit in each pair we enabled the relative windings and set their sample count, minimum point spacing, track exclusion radius and loss weight. Neither side in this table used the winding model or machine traces.
 
@@ -35,54 +35,6 @@ A point counts if the error is less than half a turn after alignment. We allow o
 
 This table averages three starts at 3,000 steps. At 30,000 steps it averages three on PHercParis4 and two on the other scrolls. [Every start](TESTS.md#the-fits-one-by-one) is listed. On PHerc0332 we took the numbers from a 22 mm run. On PHerc1667 the center line came from the published sheet itself and the surface model had seen parts of the scroll.
 
-**Counting from the center.** The 48 marks lie on one line on slice 15694 of PHercParis4, from turn 16 to 63. At 30,000 steps, tracks alone got 16 right after one shift and 2 without it in each start. Tracks with our strings got 48 and 0. With the default inputs and our strings, all three fits got all 48 right without a shift. With the same inputs and settings but without our strings, each of the three got 19 after one shift and none without it. In separate runs of 3,000 steps with the default inputs and our strings the median count was about three turns low.
-
-**Two strings of marks account for most of the difference.** They hold 93 of the 286 marks. Over the three starts at 30,000 steps, the default inputs with our strings got 212 more marks right than the same fits without them. Of those, 158 came from these two strings. For tracks in start 1, the counts without and with our strings were 28 and 89 of 93 on these strings and 151 and 177 of 193 on the other 32.
-
-**Do extra points alone help the fit with tracks?** At 3,000 steps on PHercParis4, start 1, tracks alone scored .64. With our points and strings, the fit scored .62 when tracks supplied the labels and .95 when our program supplied them.
-
-### Other inputs on PHercParis4
-
-The fit can use machine traces of fibers. We score the fitted turns on fibers traced by hand in `eval_fibers`. The default inputs here are the winding model and machine traces without tracks. Rows with the winding model use its spacing.
-
-**The sample settings.** For the default inputs we first raised the sample setting to 16,500 and left the loss weight at its default. With our strings there it is 33,000 at a loss weight of 40, with minimum point spacing and track exclusion set to zero. The matched control has exactly these settings and inputs, but not our strings. At 30,000 steps its three starts got 204, 203 and 201 of the 286 marks. With our strings they got 273, 273 and 274. The row with tracks, winding model, machine traces and our strings also uses 33,000 and 40. With tracks and our strings alone the settings are 16,500 and 20. [All settings](evidence/settings)
-
-In both tables the first three scores are for 3,000 steps and the last three for 30,000. The new marks get one shift. Short fits average three starts except the matched control, which uses start 1. At 30,000 steps five setups average three starts. They are tracks alone, tracks with both kinds of strings, and the default inputs at 16,500, in the matched control and with our strings. All other fitted rows at 30,000 steps use start 1. A blank means we have no such fit.
-
-| Inputs on slices 15168 to 15744 | marks | new marks | fibers | marks, full length | new marks, full length | fibers, full length |
-|---|---|---|---|---|---|---|
-| round spiral, no fit | .58 | .42 | .14 | | | |
-| tracks | .64 | .35 | .80 | .62 | .33 | .81 |
-| tracks and winding model | .65 | .34 | .81 | .63 | .33 | .83 |
-| tracks and machine traces | .64 | .34 | .84 | .64 | .31 | .87 |
-| tracks, winding model and machine traces | .65 | .34 | .84 | .63 | .31 | .85 |
-| default inputs (winding model and machine traces, no tracks) | .64 | .49 | .29 | .79 | .71 | .68 |
-| default inputs, sample setting 16,500 | .86 | .80 | .62 | .82 | .69 | .90 |
-| default inputs, 33,000 at weight 40, no strings (matched control) | .70 | .40 | .89 | .71 | .40 | .92 |
-| tracks and outward strings only | .93 | .97 | .80 | .93 | .98 | .66 |
-| **tracks and both kinds of strings** | .94 | .99 | .86 | .94 | 1.00 | .86 |
-| **default inputs, 33,000 at weight 40, both kinds of strings** | .94 | .99 | .88 | .96 | 1.00 | .91 |
-| **tracks, winding model, machine traces and both kinds of strings** | .94 | 1.00 | .89 | .94 | 1.00 | .88 |
-
-**Why two kinds of strings?** Strings that go outward tell the fit how far apart the layers are. Strings around the scroll tie one side to the other. We added them after seeing a slip here. With tracks at 30,000 steps, start 1, the fit scored .66 on fiber points with outward strings alone and .86 with both kinds. The marks stayed at .93. [What changed](TESTS.md#strings-that-go-around)
-
-**How much can a change of scale explain?** For each fit we chose the multiplier that scored highest on the 286 marks themselves, then used it on all three measures. This is a check after fitting. At 30,000 steps the mean for the default inputs at 16,500 goes from .82 to .89. For the default inputs with our strings it rounds to .96 both times. The matched control goes from .71 to .83.
-
-| turns rescaled | marks | new marks | fibers | marks, full length | new marks, full length | fibers, full length |
-|---|---|---|---|---|---|---|
-| tracks | .73 | .59 | .85 | .77 | .75 | .86 |
-| tracks and winding model | .76 | .73 | .86 | .79 | .88 | .87 |
-| tracks and machine traces | .72 | .64 | .89 | .73 | .62 | .92 |
-| tracks, winding model and machine traces | .76 | .70 | .89 | .80 | .81 | .89 |
-| default inputs (winding model and machine traces, no tracks) | .68 | .37 | .29 | .83 | .88 | .70 |
-| default inputs, sample setting 16,500 | .86 | .82 | .61 | .89 | .91 | .91 |
-| default inputs, 33,000 at weight 40, no strings (matched control) | .81 | .79 | .92 | .83 | .88 | .94 |
-| **tracks and both kinds of strings** | .95 | .99 | .86 | .94 | .99 | .86 |
-| **default inputs, 33,000 at weight 40, both kinds of strings** | .94 | 1.00 | .89 | .96 | 1.00 | .91 |
-| **tracks, winding model, machine traces and both kinds of strings** | .94 | 1.00 | .89 | .94 | 1.00 | .88 |
-
-**On fibers the result depends on what you count.** At 30,000 steps before rescaling, tracks alone and tracks with our strings score .81 and .86 by point. When each of the 19 fibers counts equally the scores are .81 and .82. Tracks with machine traces score .87 by both measures in start 1. The default inputs at 16,500 and the default inputs with our strings score .90 and .91 by point. Both round to .88 when each fiber counts equally. The matched control scores .92 by point and .90 with each fiber equal, a little more than with our strings. So with the default inputs our strings bring the marks and not the fibers.
-
 ### What it looks like on the papyrus
 
 ![The published sheet of PHerc0211 in two fits](pictures/prize-sheet.jpg)
@@ -93,15 +45,43 @@ In both tables the first three scores are for 3,000 steps and the last three for
 
 *PHerc0139, sheets w023 to w059, start 1 at 30,000 steps. Above is a view near slice 5664. Below are the median error and middle half of the errors on each sheet over the full section. The inner and outer groups are aligned separately. We corrected the [published numbering](TESTS.md#in-the-fit-on-pherc0139) before scoring.*
 
-![Cross sections and fitted surfaces along the longest graded stretch of a fiber](pictures/along-a-fiber.jpg)
-
-*PHercParis4, start 1 at 30,000 steps. From left to right the fits use tracks alone, tracks with the winding model and machine traces, default inputs at 16,500, and tracks with our strings. The longest continuous stretch by angle spans 1.2 turns. Each fit draws a surface through the middle of the stretch. Blue dots are within half a turn of the reference surface. The percentages can be reproduced using the median fitted turn at the middle five points as the reference. From left to right, the shares are 55%, 60%, 91% and 98%. On the [next longest stretch](pictures/along-the-second-fiber.jpg), 0.8 turns, they are 88%, 90%, 88% and 88%. “Whole fiber” in the pictures means the stretch shown. The table uses the best shift for each of 31 stretches on 19 fibers.*
-
 [TESTS.md](TESTS.md) gives the full comparison and the tests that failed. Run `python evidence/check_tables.py` with NumPy to check the fit scores from the stored turns.
 
 ![Lengthwise cut through PHerc0332 with relative turn numbers shown in six colors](pictures/whole-scroll.jpg)
 
 *PHerc0332, 73 mm, numbered in one run of 5.5 hours. Colors repeat every six turns. Gray shows where no number is drawn. We could check two traced sheets spanning about a third of the height. The main fits used only 576 slices, with numbers from the 22 mm run. No fit used the whole 73 mm.*
+
+## Surfaces from the counts
+
+![PHerc1667 as Gyre lays it flat](pictures/unrolled.jpg)
+
+*PHerc1667, slices 512 to 9088 at 9.6 µm, 82 mm of the scroll in one run. The strip is about 1.7 m long and cut into five rows, with the outermost turn at the upper left. It shows one layer of the scan on our surface. Dark blue is where we have no sheet. Either the scroll has no papyrus left there, or we missed it or cut it.*
+
+`surfaces.py` builds one surface per turn from the counts. VC3D's converter reads the files. Nobody corrects a sheet by hand.
+
+**How close is it to the published sheet?** Before the first grade we asked for this: at least 80% of the published papyrus has our surface within 4 voxels (38 µm, about half a sheet's thickness) on the right turn. We built the program on two sections. We held out the third until the program was frozen, and graded it once. **There it did not pass.**
+
+| Slices of PHerc1667, 5.5 mm each | Published papyrus with our surface within 4 voxels, right turn | The same without any fault | 2 mm windows nearly whole | Our area that is right, where it can be checked | Crossings found |
+|---|---|---|---|---|---|
+| **7040 to 7616, held out, graded once** | **.687** | .680 | .216 | .853 | 0 |
+| 5056 to 5632, used to build it | .835 | .829 | .310 | .933 | 0 |
+| 3648 to 4224, used to build it | .902 | .897 | .453 | .958 | 0 |
+
+- **The first row is the one to trust.** We chose our settings on the other two. The largest piece in the held-out section that is right everywhere measures 2.2 cm².
+- **The inner turns hold up, the outer ones do not.** In the held-out section the 17 inner turns of the published sheet have 91% of their papyrus covered. The turns outside of them have 48%, and the last three almost nothing. We split it this way after the grade.
+- **A second scroll failed, too.** We ran the frozen program once over 73 mm of PHerc0332 and asked the same of it on each of two sheets that people traced there. It had 62% of both, and no window was nearly whole. Most of the rest is missing, and little of it is on a wrong turn ([details](TESTS.md#a-second-scroll)).
+- **What the grades cannot see.** We allow one shift by whole turns per section, and one per traced sheet on PHerc0332, so nobody has tested the absolute turn numbers. The shift came out the same in all three sections of PHerc1667, which span 38 mm. 8 to 10% of our area in these sections lies further in than the published sheet goes, and nobody can check it.
+- **What it was given.** The surface model m7 saw parts of PHerc1667 in its training. An AI model read the center line off plain slices at 33 heights, none of them in the held-out section.
+
+[What is cut, what the files hold and what can go wrong](SURFACES.md) · [How it was graded, and how to check it](TESTS.md#the-surfaces-of-pherc1667)
+
+### Is the ink still there?
+
+![Ink at twelve places drawn by lot, on the published sheet and on our surface](pictures/ink.jpg)
+
+*Twelve places on PHerc1667, drawn by lot where the published map shows ink, outside of the three sections above. Each panel is 4.4 mm wide. Left the published sheet, right our surface. The same public ink model read both. Dark blue is a hole. At place 11 the model did not repeat the published map well enough. We left the place in.*
+
+Of the ink that the model finds on the published sheet, it finds **70% on our surface**. Single places have 2 to 92%. Drawing twelve of these places at random, with repeats, gives 58 to 80% nine times out of ten. The published sheet itself, read twice, gives 86%. This scroll has been read before and the model may know these places. So this tests our surface, not the reading of a new scroll ([details](TESTS.md#ink-on-the-surfaces)).
 
 ## Try it
 
@@ -153,12 +133,12 @@ That was on a Mac. On Linux it found 35304 points and 86512 links, and the last 
 - `--coarse`: leaves out the finer level, which is most of the work. Outer sheets come out about as well, inner ones can be clearly worse ([how much](TESTS.md#the-quick-way-and-other-predictions)).
 - `--within VOXELS`: only a box around the center line that reaches so far to each side, up to the next whole blocks. For a first try.
 - `--tracks`: the `.vctracks` folder of the spiral fit, on the grid of the level. Tracks tie the numbers together over longer ways. No result here used them unless it says so.
-- `--workers`: cubes solved at once, by default two fewer than the processor has cores. Each needs up to 3.2 GB of memory while it follows sheets over folds, the program itself up to 8 GB. More if the store has blocks of more than 256 slices.
+- `--workers`: cubes solved at once, by default two fewer than the processor has cores. Plan about 3 GB of memory for each and 8 GB for the program itself, and more if the store has blocks of more than 256 slices.
 - `--keep` keeps blocks of the scan and prediction at the main level. Without it overlapping cubes fetch the same blocks repeatedly.
 
 One folder belongs to one scan and one prediction, and to one run at a time. If a store changes under the same address, take a new folder.
 
-Tests, about a minute: `python -m unittest -v test_turn_numbers test_spacing`. Runs on macOS and Linux. The command for a whole section above, with `--z 3072 3328 --coarse`, took 19 minutes on Ubuntu 24.04 with 8 virtual processors. Of the 225,080 points that hang together there, 225,053 were also found on the Mac, and all but 18 of these have the same number up to one shift.
+Tests, about two minutes: `python -m unittest -v test_turn_numbers test_spacing test_surfaces`. Runs on macOS and Linux. The command for a whole section above, with `--z 3072 3328 --coarse`, took 19 minutes on Ubuntu 24.04 with 8 virtual processors. Of the 225,080 points that hang together there, 225,053 were also found on the Mac, and all but 18 of these have the same number up to one shift.
 
 ## Use them in the spiral fit
 
@@ -183,7 +163,7 @@ These overrides show how to enable the numbers. For another scroll take the fact
 
 [evidence/section.py](evidence/section.py) prepares PHercParis4, PHerc0139, PHerc0332 and PHerc0211. It prints one command per supported settings file, for start 1. PHerc1667 has [scores and settings](evidence) but no automatic data set builder. The fitter uses its own Python environment (3.14, `villa/spiral-fitting`).
 
-Tried with `villa` of November 5, 2026 (d8f2247). On a Mac, [fit-on-a-mac](fit-on-a-mac) retries a leg if PyTorch reports a command buffer error.
+Tried with `villa` of November 5, 2026 (d8f2247), the tracks with that of December 21 (adbc99a). On a Mac, [fit-on-a-mac](fit-on-a-mac) retries a leg if PyTorch reports a command buffer error.
 
 ### Check the fit afterward
 
@@ -228,7 +208,7 @@ The fits in the main table used earlier estimates. In row order the factors were
 
 ## Beside other programs
 
-We compared the numbers alone with four other programs using [the same nearest surface rule](TESTS.md#beside-other-programs) for all five. The rule differs from the one used for our own numbers elsewhere in TESTS.md. On PHercParis4 we scored .93 on the 286 marks against .90 for the next program. One scored a little higher on fibers. On PHerc0332 [VOLUTA](https://github.com/AndreasHad04/voluta-paris4) and [scrollturns](https://github.com/NikhilGogu/scrollturns) scored .92 and .90 against .82 on the two traced sheets over their full length. The comparison concerns the numbers before fitting.
+We compared the numbers alone with four other programs using [the same nearest surface rule](TESTS.md#beside-other-programs) for all five. For ours it looks up all that a run writes, the followed lines too. The rule differs from the one used for our own numbers elsewhere in TESTS.md. On PHercParis4 we scored .93 on the 286 marks against .90 for the next program. One scored a little higher on fibers. On PHerc0332 [VOLUTA](https://github.com/AndreasHad04/voluta-paris4) and [scrollturns](https://github.com/NikhilGogu/scrollturns) scored .94 and .92 on the two traced sheets over their full length, [sheetwalk](https://github.com/musicowololo-source/sheetwalk) .86 and ours .83. The comparison concerns the numbers before fitting.
 
 - The program counts stacks of layers at once and follows sheets around folds and across gaps using surface masks.
 - The [evidence](evidence) gives the fitted turns at the marks, fibers and sheet points. It does not contain the scores of the other programs point by point.
@@ -238,12 +218,13 @@ We compared the numbers alone with four other programs using [the same nearest s
 - The prediction must be a mask: every value above 0 counts as papyrus. A map of probabilities needs a threshold first.
 - The scan and the prediction must have the same voxels at the levels that are used.
 - **Scope of the fits.** Each covers 576 slices. None uses verified patches. Only PHercParis4 was tested with the team's machine traces and winding model. Both sides of each main comparison used the same spacing factor estimated from our numbers. We also tried .25 in one short control on PHercParis4.
-- **Inputs differ.** On PHercParis4 and PHerc0139 the program used the scan and surface prediction down to 4.8 µm. On the other three we used `--coarse`. On PHerc0332 the numbers came from a taller run. On PHerc1667 we took the center line from the published sheet and made a prediction with a model trained in part on that scroll.
+- **Inputs differ.** On PHercParis4 and PHerc0139 the program used the scan and surface prediction down to 4.8 µm. On the other three we used `--coarse`. On PHerc0332 the numbers came from a taller run. For the fit on PHerc1667 we took the center line from the published sheet and made a prediction with a model trained in part on that scroll.
 - **What has seen what.** The weights in `prices.json` were learned from the published sheets of PHerc0139, slices 3072 to 3648. The four for lines were then scaled by one factor, chosen on slices 8448 to 9024 of PHercParis4. The team's winding model was trained on both scrolls, and the surface predictions may have been.
 - It depends on the place. On that other section of PHercParis4 the program has .98 of the marks and .72 of the fibers, where known, and .91 and .63 of all points. Its last 64 slices were numbered with part of the scan missing.
 - Our strings give relative counts. Our check without a shift covers 48 marks on one line of PHercParis4. Agreement there does not establish the count from the center elsewhere.
-- The total count from the core to the outside of PHercParis4 remains uncertain. On two sections the five programs differ by up to 13 turns. The two longest of the 34 relative strings span 50 and 41 turns. The rest span at most 11. The separate line of 48 marks spans 47 turns.
+- The total count from the core to the outside of PHercParis4 remains uncertain. On two sections the five programs differ by up to 14 turns. The two longest of the 34 relative strings span 50 and 41 turns. The rest span at most 11. The separate line of 48 marks spans 47 turns.
 - Along damaged places almost nothing ties the two sides together. There the numbers can be off by one whole turn over a large area.
+- On the outer turns of PHerc1667 our count drifts. Most wrong numbers there are one turn too low, and some are two or three too low ([how much](TESTS.md#the-surfaces-of-pherc1667)).
 - Where the prediction shows no sheet, there is no number. Smaller pieces of the network are in `numbers.npz` only.
 - `firm` warns of places where little is known. It does not find statements that are wrong together, as at a sharp fold that is joined one turn off.
 

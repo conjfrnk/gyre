@@ -18,9 +18,8 @@ every column, so levels can never cross.
   3. settle       Each layer moves to the evidence near it, by up to a few voxels. Its neighbors
                   along the sheet and in the stack hold it where there is no evidence.
 
-sheets() runs all three for the lab (autolab/method.py, finder "map") and gives the layers as
-height maps. It works on the CPU, in about 5 seconds a cube, and reads no file. How it was built
-and measured: experiments/2026-12-22_18_sheet-map/field."""
+sheets() runs all three and gives the layers as height maps. It works on the CPU, in about 5
+seconds a cube, and reads no file."""
 
 import collections
 

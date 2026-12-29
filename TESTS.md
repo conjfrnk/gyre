@@ -16,6 +16,143 @@ We chose test sections before numbering them. These are our notes on when we set
 
 **Which version.** This is the third version. We settled how it computes numbers before numbering this section of PHercParis4. We changed how it writes the numbers into strings once after that. The first two versions used the fit's tracks for numbering. The current runs used no tracks for numbering. The fits themselves use tracks where listed.
 
+## The surfaces of PHerc1667
+
+**What we asked for.** Before the first grade we wrote down three things for slices 5056 to 5632 and 3648 to 4224. By area, at least 80% of the papyrus of the published sheet has our surface within 4 voxels on the right turn. At least 15% of the windows of 2 mm are nearly whole. One connected piece of 1 cm² has no crossing, and VC3D's converter reads the files. The grader also asks for 80% without any fault, which means no fold, no crossing, no doubled layer and no stretched cell there, and for the same side on every turn that it can judge. It could not judge the 6 or 7 innermost turns of each section.
+
+A window counts as nearly whole if no more than a tenth of its papyrus fails. A place fails if our surface is missing, is met twice, lies more than 2 voxels away, leans by more than 20 degrees, jumps, or is stretched or squeezed by more than 15%.
+
+**What we changed after seeing early grades.** A turn that is missing altogether is listed now and no longer fails the files. The old rule would have failed one of our earlier long runs. We also changed how the grader checks the grid and the side that a file shows. The shares of papyrus and the windows are measured as before.
+
+**The held-out section.** Slices 7040 to 7616 stayed closed. We froze the program and the grader on December 29 at 12:01 pm. Then we made all surfaces in one run and graded this section once. **It failed both 80% marks.**
+
+| | 7040 to 7616, held out | 5056 to 5632 | 3648 to 4224 |
+|---|---|---|---|
+| within 1 voxel, right turn | .373 | .488 | .567 |
+| within 2 voxels | .563 | .717 | .809 |
+| **within 4 voxels, asked .80** | **.687** | **.835** | **.902** |
+| within 8 voxels | .742 | .868 | .922 |
+| **within 4 voxels without any fault, asked .80** | **.680** | **.829** | **.897** |
+| **windows of 2 mm nearly whole, asked .15** | **.216** | **.310** | **.453** |
+| windows of 2 mm whole | .037 | .047 | .092 |
+| largest piece that is right everywhere | 2.2 cm² | 2.8 cm² | 2.9 cm² |
+| largest piece without any fault, asked 1 cm² | 3.2 cm² | 3.4 cm² | 3.1 cm² |
+| crossings found | 0 | 0 | 0 |
+| our area in these slices | 69.6 cm² | 69.6 cm² | 56.5 cm² |
+| of it on another turn | 2.4 cm² | 0.7 cm² | 0.3 cm² |
+| of it with no published papyrus within 16 voxels | 0.9 cm² | 0.5 cm² | 0.4 cm² |
+| of it further in than the published sheet goes | 5.6 cm² | 6.0 cm² | 5.8 cm² |
+| right, of our area that can be checked | .853 | .933 | .958 |
+| all that was asked | **not passed** | passed | passed |
+
+We measure along the direction across the published sheet, on its papyrus only. 28%, 31% and 41% of the published sheet runs through air in these sections, in the order of the table, and is not graded. A hole of ours on papyrus counts as missed.
+
+**Check it yourself.** Download the surfaces and run this with NumPy, SciPy and Pillow. It takes ten seconds and needs no scan:
+
+    python evidence/check_surfaces.py PHerc1667
+
+It has 100,000 random places on the published papyrus of each section and gives .686, .835 and .903, in the order of the table. It is for PHerc1667 at level 2 only and does not notice another scroll. It trusts the turn numbers in the files. Faults, crossings and windows are not in this short program.
+
+- **Two graders.** Another AI model wrote a second grader from the rule alone, without seeing the first one. On earlier files, which the same program made of the two open sections alone, it gave .829 and .899. Ours gave .824 and .894.
+- **Planted faults.** In one of those earlier files we copied one turn over the next, moved one halfway to its neighbor and numbered all turns from the 18th outward one too high. The grader failed all three. When every number of a section is one too high it sees nothing, because one shift is free.
+- **Where two turns lie closer than 8 voxels,** the middle between them is within 4 voxels of both. This grader cannot tell them apart there.
+- **Coverage alone is easy to reach with bad surfaces.** Our older sheets of the two open sections, pulled onto the papyrus but not cut, had 88% and 92% within 4 voxels. They crossed themselves in 241 and 144 places.
+- **It fell short on the held-out section.** We had written down a forecast, .80 give or take .07. For 23% of the papyrus there we have no surface on the right turn within 16 voxels.
+- **Where the held-out section loses its papyrus.** We looked after the grade. On 14% of the published papyrus the predicted papyrus is missing or its middle lies more than 4 voxels away. 3.5% has no numbered line there. 8% has the number of another turn, nearly all of it on the outer turns. On 6% the number is right, but our surface is missing or too far away. If all of the 8% were won back and nothing else changed, the share would be .77.
+- **Our count drifts on the way outward.** Where the published papyrus has a number of ours, it is right on 98 to 100% of the 17 inner turns in all three sections, on 86 to 97% of the next seven and on 65 to 84% of the three after them. Beyond that it is right on 33 and 40% in two sections, and the third does not reach that far. From turn 25 on, 90 to 99% of the wrong ones are too low, most of them by one turn.
+- **A fault we know of.** In each section `surfaces.py` cuts 12 to 33% out of one inner turn, because two layers carry the same number there. That is as much as a strip .5 to 1.2 cm wide over the whole height, and most of it hangs together. We found it after the freeze and left the program as it was graded.
+- **How good is the prediction?** After the grades we took the predicted papyrus next to the published sheet at every place. A surface through its middle would have .844 on the held-out section, and .907 and .937 on the two others.
+
+### A second scroll
+
+We ran the frozen program once over slices 704 to 8320 of PHerc0332, 73 mm. We tuned nothing there, but we had graded our turn numbers on this scroll before. It made 1,058 cm² in 55 turns, 937 cm² of it connected. We committed the rule a few minutes after the run had begun, before any file was written or graded. It asks the same of each of the two sheets that people traced in this scroll. **Both failed.**
+
+| Asked | sheet 20240618142020 | sheet 20240716140050 |
+|---|---|---|
+| 80% within 4 voxels on the right turn | .622 | .623 |
+| 80% of it without any fault | .622 | .623 |
+| 15% of the windows nearly whole | .000 | .000 |
+| a piece of 1 cm² without any fault | 9.9 cm² | 9.8 cm² |
+| VC3D's converter reads the files, and no turn that could be checked shows the wrong side | yes | yes |
+| within 2 voxels | .420 | .432 |
+| within 8 voxels | .723 | .709 |
+| our area on another turn | 1.2 cm² | .7 cm² |
+| crossings found | 0 | 0 |
+
+- **Mostly it is missing.** On .139 and .125 of the traced sheets our surface of the right turn is 4 to 16 voxels away. On .030 and .018 another turn lies within 4 voxels. .209 and .233 have neither.
+- **What was lost where.** On .172 and .143 of the sheets the predicted papyrus is missing or its middle lies more than 4 voxels away. .078 and .064 have a wrong number. On .103 and .144 the number is right and `surfaces.py` cut the sheet, mostly where two layers carry the same number.
+- **How good is the prediction?** A surface through the middle of the predicted papyrus next to the traced sheets would have .813 and .846, and no window nearly whole. We measured that after the grade. The sheets were traced in an older scan and moved into this one, so a part of the distance may be theirs.
+- **Most of our surface was not graded.** The two sheets cover a third of the height and go around the scroll about three times each. Each has a shift of its own, so nobody would notice a wrong count between them.
+
+### Ink on the surfaces
+
+We took the places of PHerc1667 where the published ink map shows ink on 5 to 30% of a square of 5 mm, outside of the three sections above. We cut them into twelve groups along the sheet and drew one square from each by lot. The rule and a forecast of .72 were written down before. The public model `ink_canonical_2um` read the published sheet and our surface in the 2.4 µm scan. Published ink here means what this model finds on the published sheet. Measured against the published map itself, our surface has .72. Ink over a hole of ours counts as lost. We read squares of 5 mm and left out the outer .3 mm.
+
+| | Share | 90% range, from drawing the places again |
+|---|---|---|
+| **Published ink that our surface has, too** | **.70** | .58 to .80 |
+| Ink on our surface that the published sheet has, too | .79 | .73 to .85 |
+| The published sheet read twice, both ways | .86, .84 | .82 to .91, .79 to .89 |
+| Our surface, moved by 1 mm | .25 | |
+
+- **Where the rest is.** .10 of the ink lies where we have no sheet, and .02 where our sheet is too far away. At .18 our sheet is there and the model says less. Reading the published sheet twice loses .14 already.
+- **Bad places stay in the number.** Places 5, 11 and 12 have .02, .39 and .32. At place 11 our own reading of the published sheet agrees less with the published map than we had asked for (.790 for .80). Without it the shares are .74 and .81.
+- **What it does not show.** Twelve places are few. They lie on six of the 19 published files, and only place 11 lies beyond the held-out section, at slices 7,751 to 8,327. The model made the published map and may know these places. So this tests our surface, not the reading of a new scroll.
+
+The twelve places are [on the main page](README.md#is-the-ink-still-there).
+
+## Other inputs on PHercParis4
+
+**Counting from the center.** The 48 marks lie on one line on slice 15694 of PHercParis4, from turn 16 to 63. At 30,000 steps, tracks alone got 16 right after one shift and 2 without it in each start. Tracks with our strings got 48 and 0. With the default inputs and our strings, all three fits got all 48 right without a shift. With the same inputs and settings but without our strings, each of the three got 19 after one shift and none without it. In separate runs of 3,000 steps with the default inputs and our strings the median count was about three turns low.
+
+**Two strings of marks account for most of the difference.** They hold 93 of the 286 marks. Over the three starts at 30,000 steps, the default inputs with our strings got 212 more marks right than the same fits without them. Of those, 158 came from these two strings. For tracks in start 1, the counts without and with our strings were 28 and 89 of 93 on these strings and 151 and 177 of 193 on the other 32.
+
+**Do extra points alone help the fit with tracks?** At 3,000 steps on PHercParis4, start 1, tracks alone scored .64. With our points and strings, the fit scored .62 when tracks supplied the labels and .95 when our program supplied them.
+
+The fit can use machine traces of fibers. We score the fitted turns on fibers traced by hand in `eval_fibers`. The default inputs here are the winding model and machine traces without tracks. Rows with the winding model use its spacing.
+
+**The sample settings.** For the default inputs we first raised the sample setting to 16,500 and left the loss weight at its default. With our strings there it is 33,000 at a loss weight of 40, with minimum point spacing and track exclusion set to zero. The matched control has exactly these settings and inputs, but not our strings. At 30,000 steps its three starts got 204, 203 and 201 of the 286 marks. With our strings they got 273, 273 and 274. The row with tracks, winding model, machine traces and our strings also uses 33,000 and 40. With tracks and our strings alone the settings are 16,500 and 20. [All settings](evidence/settings)
+
+In both tables the first three scores are for 3,000 steps and the last three for 30,000. The new marks get one shift. Short fits average three starts except the matched control, which uses start 1. At 30,000 steps five setups average three starts. They are tracks alone, tracks with both kinds of strings, and the default inputs at 16,500, in the matched control and with our strings. All other fitted rows at 30,000 steps use start 1. A blank means we have no such fit.
+
+| Inputs on slices 15168 to 15744 | marks | new marks | fibers | marks, full length | new marks, full length | fibers, full length |
+|---|---|---|---|---|---|---|
+| round spiral, no fit | .58 | .42 | .14 | | | |
+| tracks | .64 | .35 | .80 | .62 | .33 | .81 |
+| tracks and winding model | .65 | .34 | .81 | .63 | .33 | .83 |
+| tracks and machine traces | .64 | .34 | .84 | .64 | .31 | .87 |
+| tracks, winding model and machine traces | .65 | .34 | .84 | .63 | .31 | .85 |
+| default inputs (winding model and machine traces, no tracks) | .64 | .49 | .29 | .79 | .71 | .68 |
+| default inputs, sample setting 16,500 | .86 | .80 | .62 | .82 | .69 | .90 |
+| default inputs, 33,000 at weight 40, no strings (matched control) | .70 | .40 | .89 | .71 | .40 | .92 |
+| tracks and outward strings only | .93 | .97 | .80 | .93 | .98 | .66 |
+| **tracks and both kinds of strings** | .94 | .99 | .86 | .94 | 1.00 | .86 |
+| **default inputs, 33,000 at weight 40, both kinds of strings** | .94 | .99 | .88 | .96 | 1.00 | .91 |
+| **tracks, winding model, machine traces and both kinds of strings** | .94 | 1.00 | .89 | .94 | 1.00 | .88 |
+
+**Why two kinds of strings?** Strings that go outward tell the fit how far apart the layers are. Strings around the scroll tie one side to the other. We added them after seeing a slip here. With tracks at 30,000 steps, start 1, the fit scored .66 on fiber points with outward strings alone and .86 with both kinds. The marks stayed at .93. [What changed](#strings-that-go-around)
+
+**How much can a change of scale explain?** For each fit we chose the multiplier that scored highest on the 286 marks themselves, then used it on all three measures. This is a check after fitting. At 30,000 steps the mean for the default inputs at 16,500 goes from .82 to .89. For the default inputs with our strings it rounds to .96 both times. The matched control goes from .71 to .83.
+
+| turns rescaled | marks | new marks | fibers | marks, full length | new marks, full length | fibers, full length |
+|---|---|---|---|---|---|---|
+| tracks | .73 | .59 | .85 | .77 | .75 | .86 |
+| tracks and winding model | .76 | .73 | .86 | .79 | .88 | .87 |
+| tracks and machine traces | .72 | .64 | .89 | .73 | .62 | .92 |
+| tracks, winding model and machine traces | .76 | .70 | .89 | .80 | .81 | .89 |
+| default inputs (winding model and machine traces, no tracks) | .68 | .37 | .29 | .83 | .88 | .70 |
+| default inputs, sample setting 16,500 | .86 | .82 | .61 | .89 | .91 | .91 |
+| default inputs, 33,000 at weight 40, no strings (matched control) | .81 | .79 | .92 | .83 | .88 | .94 |
+| **tracks and both kinds of strings** | .95 | .99 | .86 | .94 | .99 | .86 |
+| **default inputs, 33,000 at weight 40, both kinds of strings** | .94 | 1.00 | .89 | .96 | 1.00 | .91 |
+| **tracks, winding model, machine traces and both kinds of strings** | .94 | 1.00 | .89 | .94 | 1.00 | .88 |
+
+**On fibers the result depends on what you count.** At 30,000 steps before rescaling, tracks alone and tracks with our strings score .81 and .86 by point. When each of the 19 fibers counts equally the scores are .81 and .82. Tracks with machine traces score .87 by both measures in start 1. The default inputs at 16,500 and the default inputs with our strings score .90 and .91 by point. Both round to .88 when each fiber counts equally. The matched control scores .92 by point and .90 with each fiber equal, a little more than with our strings. So with the default inputs our strings bring the marks and not the fibers.
+
+![Cross sections and fitted surfaces along the longest graded stretch of a fiber](pictures/along-a-fiber.jpg)
+
+*PHercParis4, start 1 at 30,000 steps. From left to right the fits use tracks alone, tracks with the winding model and machine traces, default inputs at 16,500, and tracks with our strings. The longest continuous stretch by angle spans 1.2 turns. Each fit draws a surface through the middle of the stretch. Blue dots are within half a turn of the reference surface. The percentages can be reproduced using the median fitted turn at the middle five points as the reference. From left to right, the shares are 55%, 60%, 91% and 98%. On the [next longest stretch](pictures/along-the-second-fiber.jpg), 0.8 turns, they are 88%, 90%, 88% and 88%. “Whole fiber” in the pictures means the stretch shown. The table uses the best shift for each of 31 stretches on 19 fibers.*
+
 ## In the fit on PHerc0139
 
 These earlier fits ran on a Mac for 3,000 steps on slices 5376 to 5952. Settings were tuned on another section. Each row averages three starts that agree within .005. Both the spacing factor and the learning rate change between the first two rows.
@@ -24,7 +161,7 @@ These earlier fits ran on a Mac for 3,000 steps on slices 5376 to 5952. Settings
 |---|---|---|
 | the team's learning rate, factor .25 | .28 | .43 |
 | a learning rate for short fits, factor .2206 | .37 | .41 |
-| **the same and turn numbers of the first version** | **.73** | **.80** |
+| **the same and turn numbers of the first version** | **.72** | **.80** |
 
 We ran the third version here after seeing scores on this section. Its numbers alone scored .69 outside and .80 inside, against .60 and .63 for the first version. The third version in the fit scored .70 outside and .80 inside at both lengths, with three short starts and two long ones. With the outer labels exactly as published, start 1 at 30,000 steps scored .36 with tracks and .77 with our strings. [All fits](#the-fits-one-by-one)
 
@@ -34,7 +171,7 @@ We ran the third version here after seeing scores on this section. Its numbers a
 |---|---|---|
 | the team's learning rate, factor .25 | .28 | .30 |
 | a learning rate for short fits, factor .2206 | .37 | .38 |
-| **the same and turn numbers of the first version** | **.73** | **.74** |
+| **the same and turn numbers of the first version** | **.72** | **.74** |
 
 ## Strings that go around
 
@@ -69,8 +206,8 @@ Three claims were fixed beforehand, against the version before this one:
 
 | Claim | Asked for | Came out | |
 |---|---|---|---|
-| more of the fibers are right | fibers + .10, and .10 above a round spiral | + .15 | held |
-| the numbers hold around the scroll | fibers, where known, .75 | .92 | held |
+| more of the fibers are right | fibers + .10 | + .15 | held |
+| the numbers hold around the scroll | fibers, where known, .75, and .10 above a round spiral | .92 | held |
 | knows more and is as reliable | marks + .15, and .95 where known | + .10, and .93 | **failed** |
 
 ## The quick way, and other predictions
@@ -94,9 +231,9 @@ PHerc0332 was never used while the program was made. It has the m7 prediction on
 
 | right, of all points | turn numbers | round spiral |
 |---|---|---|
-| sheet 20240716140050, 46,661 points | .91 | .11 |
+| sheet 20240716140050, 46,661 points | .92 | .11 |
 | sheet 20240618142020, 46,891 points | .54 | .11 |
-| mean | **.72** | .11 |
+| mean | **.73** | .11 |
 
 It holds, but look at the second sheet: two fifths of its points are one turn off, all in the same direction and in the same part of each of its turns. That is what a mistake of this program looks like: a whole band of sheets is one turn too low.
 
@@ -104,38 +241,40 @@ It holds, but look at the second sheet: two fifths of its points are one turn of
 
 | slices | numbered as 5.5 mm | numbered as part of 22 mm |
 |---|---|---|
-| 2858 to 3434 | .72 | **.87** |
-| 3434 to 4010 | .75 | **.78** |
+| 2858 to 3434 | .73 | **.87** |
+| 3434 to 4010 | .75 | **.81** |
 
-Over all 22 mm, with one shift for each whole sheet of 102,602 and 133,220 points, .85 and .86 are right.
+Over all 22 mm, with one shift for each whole sheet of 102,602 and 133,220 points, .85 and .88 are right.
 
 **On PHercParis4 it did not repeat.** The section of our test, numbered with `--coarse` as part of 13.5 mm (slices 14592 to 16000), has .85 of the marks and .77 of the fibers right, by itself .84 and .76. That is less than the .03 in the mean that we had asked for beforehand. So a taller piece is worth a try where the numbers look bad, and no rule.
 
-**The whole scroll in one run.** Slices 704 to 8320, 73 mm, took 5.5 hours on an M1 Max beside other work. With one shift for each whole sheet, .83 of 131,366 and .86 of 133,220 points are right, .844 in the mean. On the lowest 3.8 mm of the first sheet, which we had not graded before, the score is .756.
+**The whole scroll in one run.** Slices 704 to 8320, 73 mm, took 5.5 hours on an M1 Max beside other work. With one shift for each whole sheet, .84 of 131,366 and .88 of 133,220 points are right, .862 in the mean. On the lowest 3.8 mm of the first sheet, which we had not graded before, the score is .812.
 We had set minimum scores of .83 for the mean and .75 for the new part. Both held. These two sheets cover about a third of the height and about three turns each. The rest of the scroll and its total turn count remain unchecked.
 
 **A correction on December 28.** For our numbers alone on PHerc0332, a match within 48 voxels used to count even if it came from the next turn. We now require a match on the same turn of the sheet. That lowered our scores here by .01 to .03. Both limits still hold. The [comparison with other programs](#beside-other-programs) uses its own nearest surface rule.
 
-**In the fit.** We average the two sheets. The table averages three starts at 3,000 steps and two at 30,000. Parentheses give each start with tracks alone where they differ. [Every start](#the-fits-one-by-one) is listed below.
+**A correction on December 29.** We had counted the turns along the two traced sheets row by row. In their first and last rows both sheets have a gap longer than half a turn. The count took the shorter way across it, and the part behind it came out one or two turns off. That was 2% of the points over the full sheets and .3% in the section of the fits. We now count from point to point over the whole sheet, and we worked out every score on these sheets again, ours and those of the other programs. The scores of the fits rose by less than .003, those over 22 mm and over the whole height by .01 to .02, and that of the lowest 3.8 mm by .06. The mean of the three places below rose by .09, nearly all of it at one place that rose by .24. No order changed, and every limit we had set still holds.
+
+**In the fit.** We average the two sheets. The table averages three starts at 3,000 steps and two at 30,000. [Every start](#the-fits-one-by-one) is listed below.
 
 | PHerc0332, in the fit | the fit alone | **with these numbers** |
 |---|---|---|
-| 3,000 steps | .70 (.70, .69, .70) | **.84** |
+| 3,000 steps | .70 | **.84** |
 | 30,000 steps | .70 | **.84** |
 
-The numbers for this fit are cut from the taller run. With those of the section numbered by itself, .79 of the points are right after 3,000 steps, in all three starts (strings outward alone).
+The numbers for this fit are cut from the taller run. With those of the section numbered by itself, .79 of the points are right after 3,000 steps (.80, .79, .79, strings outward alone).
 
-We left out a change to the weights for lines. On three places we had not graded before, the lighter weights gave .83 against .85.
+We left out a change to the weights for lines. On three places we had not graded before, the lighter weights gave .90 against .91.
 
-## From the rim to the core on PHerc1667
+## The published sheet of PHerc1667
 
-PHerc1667 was unrolled completely in 2026. The reference sheet runs from the rim to the core. We chose the 576 slices in the lower two thirds with the most points on the published sheet, 5056 to 5632. We ran the program once with `--coarse`. We had set .60 as the minimum share right with one shift across the whole sheet in this section. A slip in the middle can put a large part of the sheet on the wrong turn.
+PHerc1667 was unrolled completely in 2026. The reference sheet runs from the rim almost to the core. We chose the 576 slices in the lower two thirds with the most points on the published sheet, 5056 to 5632. We ran the program once with `--coarse`. We had set .60 as the minimum share right with one shift across the whole sheet in this section. A slip in the middle can put a large part of the sheet on the wrong turn.
 
 | Right, of 887,192 points across about 30½ turns | turn numbers | round spiral |
 |---|---|---|
 | the whole sheet, one shift | **.92** | .12 |
 
-Counting took 8.5 minutes on an M1 Max. **It is wrong at the rim:** on the four outermost turns that have more than a few points 0, .02, .62 and .61 of them are right. From the seventh turn on, counted from outside, every turn has .89 or more.
+Counting took 8.5 minutes on an M1 Max. **It is wrong at the rim:** on the four outermost turns that have more than a few points 0, .02, .62 and .61 of them are right. From the seventh turn on, counted from outside, every turn has at least .87.
 
 Three things favor us here. No surface prediction is published for this scroll, so we made one with the team's released model m7, and that model was trained on pieces of this scroll, among others. No center line is published, so we took the middle of the published sheet itself, where otherwise a person draws one. And points of the sheet that run through air, where the scan has no papyrus, do not count.
 
@@ -171,21 +310,21 @@ This is one sheet, near the center. Nobody has published another one here, so fu
 
 ## Beside other programs
 
-In December 2026 other people published programs that number the turns of these scrolls, too. We graded the published files of four of them with the judges above, at the same points and by the same rule for all, ours included. A point takes the number of the nearest numbered surface within a reach: on PHercParis4 the better of 5 and 20 voxels of 9.6 µm, which favors every program, on PHerc0332 20.
+In December 2026 other people published programs that number the turns of these scrolls, too. We graded the published files of four of them with the judges above, at the same points and by the same rule for all, ours included. For ours we looked up the numbered points and the followed lines between them, as a run writes them. The ready-made files hold the points alone, which are too sparse for this rule. With them the last column would say .62. A point takes the number of the nearest numbered surface within a reach: on PHercParis4 the better of 5 and 20 voxels of 9.6 µm, which favors every program, on PHerc0332 20.
 
 | right, of all points | PHercParis4, marks | PHercParis4, fibers | PHerc0332, 22 mm, mean of two sheets | PHerc0332, whole scroll, the same two sheets in full |
 |---|---|---|---|---|
-| **these turn numbers** | **.93** | .86 | .83 | .82 |
-| [VOLUTA](https://github.com/AndreasHad04/voluta-paris4) | .90 | **.87** | **.93** | **.92** |
-| [scrollturns](https://github.com/NikhilGogu/scrollturns) | .88 | .84 | .91 | .90 |
-| [sheetwalk](https://github.com/musicowololo-source/sheetwalk) | .88 | .82 | .84 | .84 |
+| **these turn numbers** | **.93** | .86 | .84 | .83 |
+| [VOLUTA](https://github.com/AndreasHad04/voluta-paris4) | .90 | **.87** | **.94** | **.94** |
+| [scrollturns](https://github.com/NikhilGogu/scrollturns) | .88 | .84 | .92 | .92 |
+| [sheetwalk](https://github.com/musicowololo-source/sheetwalk) | .88 | .82 | .85 | .86 |
 | [turncount](https://github.com/YKZidan/turncount) | .86 | .72 | | |
 
 **On the 48 new marks** sheetwalk and scrollturns have all right, VOLUTA and ours .98, turncount .83, by the rule of the table above. Until December 29 this line gave scrollturns .60 and ours .83. Both were our mistakes. These marks lie where the surfaces of scrollturns begin, and we had counted the angle the wrong way there. Of our own numbers we had looked up only a part. After fitting with tracks and our strings at 30,000 steps, all 48 agree after one shift.
 
-The other sections of this page count ours by another rule: a point has a number only if a numbered layer lies on it. By that one they have .92 and .81 on PHercParis4, and .86 on the 22 mm and .84 on the whole of PHerc0332. It cannot be used for surfaces of others, so it is not in the table.
+The other sections of this page count ours by another rule: a point has a number only if a numbered layer lies on it. By that one they have .92 and .81 on PHercParis4, and .87 on the 22 mm and .86 on the whole of PHerc0332. It cannot be used for surfaces of others, so it is not in the table.
 
-**Two programs did clearly better on PHerc0332, and one did slightly better on the fibers of PHercParis4.** The other programs cover whole scrolls or at least five sixths of PHercParis4. We numbered 5.5 mm of PHercParis4, 22 mm of PHerc0332 and then all of PHerc0332. VOLUTA and scrollturns use the winding surface model v3 of December 18. We tried it as a second input on slices 3434 to 4010 of PHerc0332. By the old count it gave .79 against .78, so we left it out. We settled our weights on another section. Our strings changed after we saw grades on this one.
+**All three others did better on PHerc0332, two of them clearly, and one did slightly better on the fibers of PHercParis4.** The other programs cover whole scrolls or at least five sixths of PHercParis4. We numbered 5.5 mm of PHercParis4, 22 mm of PHerc0332 and then all of PHerc0332. VOLUTA and scrollturns use the winding surface model v3 of December 18. We tried it as a second input on slices 3434 to 4010 of PHerc0332. It gave .76 against .75 where we had asked for .10 more, so we left it out. We settled our weights on another section. Our strings changed after we saw grades on this one.
 
 **Others feed the spiral fit as well.** [vesuvius-wraps](https://github.com/axquiles/vesuvius-wraps) writes a `winding_inference` store and relative windings, [sheetvote](https://github.com/samvsnvsn/sheetvote) writes patches for 13 prize scrolls, and turncount and scrollturns have run the fit with their files. Each reports a gain, on other slices and by other measures than ours. We have not graded the first two. turncount found before us that the fit without help has the wrong spacing, and corrects it with the best constant for the marks. What is different here:
 
@@ -274,7 +413,7 @@ These are all 127 card fits in the [evidence](evidence). The factor is `dense_gr
 | nothing added | .1829 | 3,000 | 1 | .38 | .39 |
 | nothing added | .1829 | 3,000 | 2 | .36 | .43 |
 | nothing added | .1829 | 3,000 | 3 | .39 | .40 |
-| nothing added | .1829 | 30,000 | 1 | .36 | .56 |
+| nothing added | .1829 | 30,000 | 1 | .35 | .56 |
 | nothing added | .1829 | 30,000 | 2 | .36 | .56 |
 | turn numbers | .1829 | 3,000 | 1 | .70 | .80 |
 | turn numbers | .1829 | 3,000 | 2 | .70 | .80 |
@@ -288,18 +427,18 @@ These are all 127 card fits in the [evidence](evidence). The factor is `dense_gr
 | PHerc0332, given | factor | steps | start | mean of the two sheets |
 |---|---|---|---|---|
 | nothing added | .1576 | 3,000 | 1 | .70 |
-| nothing added | .1576 | 3,000 | 2 | .69 |
+| nothing added | .1576 | 3,000 | 2 | .70 |
 | nothing added | .1576 | 3,000 | 3 | .70 |
 | nothing added | .1576 | 30,000 | 1 | .70 |
 | nothing added | .1576 | 30,000 | 2 | .70 |
 | turn numbers | .1576 | 3,000 | 1 | .84 |
 | turn numbers | .1576 | 3,000 | 2 | .84 |
 | turn numbers | .1576 | 3,000 | 3 | .84 |
-| turn numbers of the section by itself, strings outward alone | .1576 | 3,000 | 1 | .79 |
+| turn numbers of the section by itself, strings outward alone | .1576 | 3,000 | 1 | .80 |
 | turn numbers of the section by itself, strings outward alone | .1576 | 3,000 | 2 | .79 |
 | turn numbers of the section by itself, strings outward alone | .1576 | 3,000 | 3 | .79 |
 | turn numbers, strings outward alone | .1576 | 3,000 | 1 | .84 |
-| turn numbers, strings outward alone | .1576 | 3,000 | 2 | .83 |
+| turn numbers, strings outward alone | .1576 | 3,000 | 2 | .84 |
 | turn numbers, strings outward alone | .1576 | 3,000 | 3 | .84 |
 | turn numbers | .1576 | 30,000 | 1 | .84 |
 | turn numbers | .1576 | 30,000 | 2 | .84 |
