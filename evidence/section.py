@@ -5,8 +5,9 @@ usage: python section.py VILLA SECTION OUT [TRACKS]
 VILLA    a checkout of villa (ours: d8f2247, November 5, 2026); this runs in the Python environment of its spiral-fitting folder
 SECTION  PHercParis4, PHerc0139, PHerc0332 or PHerc0211
 OUT      a new folder, or the one of a stopped run; it takes up to 3.5 GB
-TRACKS   a second checkout, whose programs make the tracks. Ours were made with adbc99a, December 21, 2026, on a Mac. Give that one to come closest: on a Linux machine
-         .96 of the tracks of PHerc0211 and .94 of PHercParis4 were the same as ours, point for point. Without it those of VILLA are used. Either way they are the same for every fit
+TRACKS   a second checkout, whose programs make the tracks (ours: adbc99a, December 21, 2026). d8f2247 cannot make them: its program imports a module that this commit does not
+         hold. A later VILLA may do without TRACKS. On a Mac all 35,557 tracks of PHerc0332 were the same as ours, point for point, on a Linux machine .96 of those of
+         PHerc0211 and .94 of PHercParis4. Whatever made them, they are the same for every fit
 
 It fetches the surface prediction, the fields of normals and spacing and the center line for 576 slices, and lets the team's own programs make tracks and pack the
 fields. For PHercParis4 it also brings the team's traced fibers in the section (team_inputs.py: about 1 GB out of a file of 11 GB) and its winding model (0.2 GB),
@@ -14,6 +15,7 @@ if a fit in settings/ needs them. Then OUT holds one data set for every fit in s
 No scan is fetched."""
 
 import gzip
+import importlib
 import json
 import os
 import pathlib
@@ -30,6 +32,14 @@ from volumes import fetch  # noqa: E402
 AT_ONCE = 24  # blocks fetched side by side
 MARGIN = 192  # slices of the fields beyond the section: the fitter looks past its ends
 FIELD = 4  # the level of the fields, whose voxels are 4 of ours wide
+STAND_IN = '''"""The one function that the team's program for tracks takes from its package vc-reader. The pieces are the same, only their numbers may differ."""
+import cc3d
+
+
+def label_components(mask, connectivity=6):
+    """(the number of its connected piece at every voxel, how many there are)"""
+    return cc3d.connected_components(mask, connectivity=connectivity, return_N=True)
+'''
 SECTIONS = {
     "PHercParis4": {
         "slices": (15168, 15744),
@@ -121,14 +131,38 @@ def inputs(scroll, out):
         winding_inference(out)
 
 
+def can_make_tracks(checkout):
+    """Stops if the program for tracks of this checkout imports what the checkout does not hold."""
+    needs = "vesuvius.data.utils"
+    program = checkout / "spiral-fitting/extract_surface_tracks.py"
+    if needs in program.read_text() and not (checkout / f"vesuvius/src/{needs.replace('.', '/')}.py").exists():
+        raise SystemExit(f"{program} imports {needs}, which this version of villa does not hold. Give a later checkout as TRACKS, ours was adbc99a")
+
+
+def surroundings(out):
+    """The variables for the team's programs. Since December the one for tracks uses the package vc-reader, which the Python environment of November does not have.
+    Where it is missing, cc3d does its part. Our own tracks were made that way, too."""
+    try:
+        importlib.import_module("vc_reader.geometry").label_components
+        return dict(os.environ)
+    except (ImportError, AttributeError):
+        pass
+    package = out / "stand-in/vc_reader"
+    package.mkdir(parents=True, exist_ok=True)
+    (package / "__init__.py").touch()
+    (package / "geometry.py").write_text(STAND_IN)
+    return os.environ | {"PYTHONPATH": os.pathsep.join(filter(None, (str(package.parent), os.environ.get("PYTHONPATH"))))}
+
+
 def prepare(villa, tracks, scroll, out):
     """Tracks and packed fields, by the team's programs. About 10 minutes on three cores."""
     low, high = SECTIONS[scroll]["slices"]
     base = out / "tracks/default.dbm"
     base.parent.mkdir(exist_ok=True)
+    variables = surroundings(out)
 
     def call(checkout, program, *words):
-        subprocess.run([sys.executable, program, *map(str, words)], cwd=checkout / "spiral-fitting", check=True)
+        subprocess.run([sys.executable, program, *map(str, words)], cwd=checkout / "spiral-fitting", env=variables, check=True)
 
     if not pathlib.Path(f"{base}.crossings.npz").exists():
         words = ["--predictions", out / "prediction.zarr/2", "--out", base, "--z-min", low, "--z-max", high, "--backend", "cpu"]
@@ -205,6 +239,7 @@ def main():
         raise SystemExit(__doc__)
     villa, scroll, out = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2], pathlib.Path(os.path.abspath(sys.argv[3]))
     tracks = pathlib.Path(sys.argv[4]).resolve() if len(sys.argv) == 5 else villa
+    can_make_tracks(tracks)
     out.mkdir(parents=True, exist_ok=True)
     holds = out / "section.txt"
     if holds.exists() and holds.read_text() != scroll:

@@ -78,10 +78,10 @@ def turns(checkpoint, dataset, lines):
     return [(turn[a:b], np.unwrap(angle[a:b], period=1)) for a, b in zip(ends, ends[1:])]
 
 
-def right(away):
-    """How many points lie within half a turn of one common value, the best there is. Points without a value are wrong."""
+def right(away, turn=1):
+    """How many points lie within half a turn of one common value, the best there is. Points without a value are wrong. turn: one turn in the unit of the values."""
     away = np.sort(away[np.isfinite(away)])
-    return int((np.searchsorted(away, away + 1, "left") - np.arange(len(away))).max(initial=0))
+    return int((np.searchsorted(away, away + turn, "left") - np.arange(len(away))).max(initial=0))
 
 
 def values(file, dataset):

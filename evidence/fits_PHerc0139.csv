@@ -1,23 +1,23 @@
 input,spacing_factor,steps,seed,outer,inner,outer_as_published,dense_grad_mag_factor,input_use_pcl_relative,loss_start_patch_dt,loss_start_track_dt,loss_weight_unattached_pcl_radius,optimizer_learning_rate,optimizer_num_training_steps,pcl_unattached_pcl_min_point_spacing,sample_count_unattached_pcls_per_step,track_exclusion_radius
-nothing added,0.1829,3000,1,0.3813,0.3931,0.3959,0.1829,False,2500,2500,,0.00015,3000,,,
-nothing added,0.1829,3000,2,0.3633,0.4289,0.3695,0.1829,False,2500,2500,,0.00015,3000,,,
-nothing added,0.1829,3000,3,0.3859,0.3983,0.4010,0.1829,False,2500,2500,,0.00015,3000,,,
-"nothing added, on a Mac",0.2206,3000,1,0.3700,0.4047,0.3773,0.2206,False,2500,2500,,0.00015,3000,,,
-"nothing added, on a Mac",0.2206,3000,2,0.3690,0.4040,0.3780,0.2206,False,2500,2500,,0.00015,3000,,,
-"nothing added, on a Mac",0.2206,3000,3,0.3689,0.4081,0.3763,0.2206,False,2500,2500,,0.00015,3000,,,
-"nothing added, the team's learning rate",0.1829,30000,1,0.3552,0.5585,0.3612,0.1829,False,25000,25000,,,30000,,,
-"nothing added, the team's learning rate",0.1829,30000,2,0.3568,0.5579,0.3627,0.1829,False,25000,25000,,,30000,,,
-"nothing added, the team's learning rate, on a Mac",0.2500,3000,1,0.2776,0.4324,0.3018,,False,2500,2500,,,3000,,,
-"nothing added, the team's learning rate, on a Mac",0.2500,3000,2,0.2751,0.4302,0.3031,,False,2500,2500,,,3000,,,
-"nothing added, the team's learning rate, on a Mac",0.2500,3000,3,0.2782,0.4284,0.3007,,False,2500,2500,,,3000,,,
-turn numbers,0.1829,3000,1,0.6979,0.8020,0.7688,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-turn numbers,0.1829,3000,2,0.6985,0.8037,0.7685,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-turn numbers,0.1829,3000,3,0.6979,0.8035,0.7696,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers of the first version, on a Mac",0.2206,3000,1,0.7250,0.8038,0.7411,0.2206,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers of the first version, on a Mac",0.2206,3000,2,0.7247,0.8037,0.7414,0.2206,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers of the first version, on a Mac",0.2206,3000,3,0.7254,0.8037,0.7419,0.2206,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers, strings outward alone",0.1829,3000,1,0.6963,0.8028,0.7686,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers, strings outward alone",0.1829,3000,2,0.6969,0.8033,0.7685,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers, strings outward alone",0.1829,3000,3,0.6958,0.8038,0.7688,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers, the team's learning rate",0.1829,30000,1,0.6965,0.8037,0.7655,0.1829,True,25000,25000,20,,30000,0.0,16500,0.0
-"turn numbers, the team's learning rate",0.1829,30000,2,0.6965,0.8040,0.7653,0.1829,True,25000,25000,20,,30000,0.0,16500,0.0
+nothing added,0.1829,3000,1,0.3808,0.3925,0.3954,0.1829,False,2500,2500,,0.00015,3000,,,
+nothing added,0.1829,3000,2,0.3629,0.4285,0.3690,0.1829,False,2500,2500,,0.00015,3000,,,
+nothing added,0.1829,3000,3,0.3855,0.3978,0.4005,0.1829,False,2500,2500,,0.00015,3000,,,
+"nothing added, on a Mac",0.2206,3000,1,0.3696,0.4043,0.3768,0.2206,False,2500,2500,,0.00015,3000,,,
+"nothing added, on a Mac",0.2206,3000,2,0.3685,0.4036,0.3774,0.2206,False,2500,2500,,0.00015,3000,,,
+"nothing added, on a Mac",0.2206,3000,3,0.3685,0.4076,0.3757,0.2206,False,2500,2500,,0.00015,3000,,,
+"nothing added, the team's learning rate",0.1829,30000,1,0.3548,0.5580,0.3607,0.1829,False,25000,25000,,,30000,,,
+"nothing added, the team's learning rate",0.1829,30000,2,0.3563,0.5574,0.3622,0.1829,False,25000,25000,,,30000,,,
+"nothing added, the team's learning rate, on a Mac",0.2500,3000,1,0.2772,0.4320,0.3014,,False,2500,2500,,,3000,,,
+"nothing added, the team's learning rate, on a Mac",0.2500,3000,2,0.2747,0.4298,0.3027,,False,2500,2500,,,3000,,,
+"nothing added, the team's learning rate, on a Mac",0.2500,3000,3,0.2778,0.4279,0.3003,,False,2500,2500,,,3000,,,
+turn numbers,0.1829,3000,1,0.6974,0.8015,0.7683,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+turn numbers,0.1829,3000,2,0.6979,0.8033,0.7680,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+turn numbers,0.1829,3000,3,0.6973,0.8031,0.7691,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers of the first version, on a Mac",0.2206,3000,1,0.7243,0.8034,0.7406,0.2206,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers of the first version, on a Mac",0.2206,3000,2,0.7239,0.8032,0.7408,0.2206,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers of the first version, on a Mac",0.2206,3000,3,0.7248,0.8032,0.7414,0.2206,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers, strings outward alone",0.1829,3000,1,0.6959,0.8024,0.7681,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers, strings outward alone",0.1829,3000,2,0.6963,0.8029,0.7680,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers, strings outward alone",0.1829,3000,3,0.6953,0.8033,0.7684,0.1829,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers, the team's learning rate",0.1829,30000,1,0.6959,0.8034,0.7651,0.1829,True,25000,25000,20,,30000,0.0,16500,0.0
+"turn numbers, the team's learning rate",0.1829,30000,2,0.6960,0.8036,0.7648,0.1829,True,25000,25000,20,,30000,0.0,16500,0.0

@@ -7,6 +7,8 @@ The marks, the traced fibers and the sheet points in `points.npz` come from the 
 | File | What |
 |---|---|
 | `points.npz` | Fitted turns or turn offsets at 286 marks, 48 new marks and 8,168 fiber points on PHercParis4, 752,873 points on 37 sheets of PHerc0139, 93,552 on two sheets of PHerc0332, 35,093 on one sheet of PHerc0211 and 887,192 on the sheet of PHerc1667 |
+| `surface_places.npz` | 100,000 random places on the papyrus of the published sheet of PHerc1667 in each of three sections, with the direction across the sheet, the turn and the area each stands for |
+| `check_surfaces.py` | Grades the surfaces of PHerc1667 to download at these places |
 | `check_tables.py` | Shows each fit and the round spiral on PHercParis4 using NumPy alone. Average unrounded scores across the indicated starts to get the summary rows. |
 | `fits_*.csv` | One row per fit. The slice ranges, with the upper bound excluded, are PHercParis4 15168 to 15744, PHerc0139 5376 to 5952, PHerc0332 2858 to 3434, PHerc0211 8384 to 8960 and PHerc1667 5056 to 5632. |
 | `settings/` | What each kind of fit changes in the defaults of `fit_spiral.py`. Between random starts only `optimizer_random_seed` changes |
@@ -39,19 +41,19 @@ DATASET must hold the team's own `relative_windings.json`, because that file hol
 
 **3. The fits, in hours.** In the environment of the fitter:
 
-    python section.py villa PHercParis4 inputs
+    python section.py villa PHercParis4 inputs villa-december
 
-The program fetches up to 4 GB, asks the team's programs to make the tracks, and prints the command for start 1 of each supported settings file. To repeat starts 2 and 3 change `optimizer_random_seed`. The program skips inputs it cannot supply. For a run labeled “strings outward alone,” use only collections whose names do not start with `turn numbers around`. The script prepares PHercParis4, PHerc0139, PHerc0332 and PHerc0211. See [the script](section.py) for the two checkouts of villa, d8f2247 for fitting and adbc99a for tracks.
+The program fetches up to 4 GB, asks the team's programs to make the tracks, and prints the command for start 1 of each supported settings file. To repeat starts 2 and 3 change `optimizer_random_seed`. The program skips inputs it cannot supply. The script prepares PHercParis4, PHerc0139, PHerc0332 and PHerc0211. It takes two checkouts of villa. d8f2247 (November 5) runs the fits. adbc99a (December 21), here `villa-december`, makes the tracks, because the program for tracks in d8f2247 imports a module that this commit does not hold. The December program takes one function from the team's package vc-reader. Where that is missing, `section.py` lets cc3d do this step, as in our own runs.
 
-For PHercParis4 it reads about 1 GB from an 11 GB file of traces and 0.2 GB for the winding model. When we rebuilt PHerc0332 the center line, fields and all 35,557 tracks matched. When we rebuilt PHerc0211 and PHercParis4 on Linux the center line, packed fields and, where used, traces and winding model matched byte for byte. The share of identical tracks was .96 and .94 respectively.
+For PHercParis4 it reads about 1 GB from an 11 GB file of traces and 0.2 GB for the winding model. When we rebuilt PHerc0139 and PHerc0332 on a Mac the center line, fields and all 115,567 and 35,557 tracks matched. When we rebuilt PHerc0211 and PHercParis4 on Linux the center line, packed fields and, where used, traces and winding model matched byte for byte. The share of identical tracks was .96 and .94 respectively.
 
-On PHerc0211 at 3,000 steps, start 1, rebuilt tracks scored .591 alone and .960 with **outward strings only**. Our original tracks scored .587 and .962 in those two fits. The archive has no equivalent pair of fits for PHercParis4. A fit of 3,000 steps took 5 to 25 minutes on the rented card with up to a dozen running together, and 65 to 90 minutes on an M1 Max.
+On PHerc0211 at 3,000 steps, start 1, rebuilt tracks scored .591 alone and .960 with **outward strings only**. Our original tracks scored .587 and .962 in those two fits. The archive has no equivalent pair of fits for PHercParis4. A fit of 3,000 steps took 64 to 90 minutes on an M1 Max.
 
 ## The sheets of PHerc0139
 
 Each published sheet should lie on its own turn. A point of sheet wN is right if its turn, less N, lies within half a turn of one common value for the whole group, outer sheets (w035 to w059) or inner ones (w023 to w034). Every sheet counts the same. The turn is followed along each sheet around the scroll, by a longer program that is not here; its result for every point is in `points.npz`.
 
-For the corrected labels we subtract one from w042 through w059, except that we subtract two in total from w046. The checker also scores the original labels. In both cases it tries shifts in steps of .05 turns. Stored offsets on PHerc0139 and PHerc1667 are in units of 1/500 of a turn. Their stored coordinates are whole voxels.
+For the corrected labels we subtract one from w042 through w059, except that we subtract two in total from w046. The checker also scores the original labels. In both cases it tries shifts in steps of .05 turns. Stored offsets on PHerc0139 and PHerc1667 are in units of 1/500 of a turn. The checker compares in these units, so a point exactly half a turn off is wrong. On the nine fits whose turns we still have from before the rounding, this costs less than .001. Their stored coordinates are whole voxels.
 
 ## When the rules were written
 
@@ -70,6 +72,6 @@ For the corrected labels we subtract one from w042 through w059, except that we 
 | The matched control: default inputs with the samples and weight of our side, without our strings, at 30,000 steps | December 28, 10:49 pm for start 1 and 11:16 pm for all three, before any result. If the mean got at least 260 of the 286 marks right before rescaling, or more than 24 of the 48 right without a shift, we would credit our strings with neither gain for the default inputs. | December 29, 12:31 am. The three starts got 204, 203 and 201 of 286 after alignment and none of the 48 without a shift. Neither limit was reached. |
 | Tracks, winding model and fibers together | December 28, 3:15 pm, after the first short fits were graded and before any long one was | December 28, by 6:31 pm. Without our numbers they scored .65 on the marks in short fits and .63 in the long fit. |
 | Controls with other labels at our points and with more samples or weight | December 28, 3:33 pm, before the first of them | December 28, 7:20 pm. Labels from the fit with tracks gave no gain on the 286 marks. Extra fiber samples helped the default inputs. |
-| PHerc1667 | [TESTS.md](../TESTS.md#from-the-rim-to-the-core-on-pherc1667) gives the rules for the numbers and the fits. | In start 1 at 30,000 steps the fit scored .56 with tracks and .91 with tracks and our strings. |
+| PHerc1667 | [TESTS.md](../TESTS.md#the-published-sheet-of-pherc1667) gives the rules for the numbers and the fits. | In start 1 at 30,000 steps the fit scored .56 with tracks and .91 with tracks and our strings. |
 
-Times are US Eastern. The dates of the rules come from private notes. We initially used .2206 on PHercParis4 without the outer shell loss. We corrected the settings and repeated the main comparisons with the loss on. We also replaced a rounded fiber score with an exact search, restored the original sheet labels for the “as published” check and removed a fiber measure dominated by one fiber. The changes to the strings and the check on PHerc0332 are described in [TESTS.md](../TESTS.md).
+Times are US Eastern. The dates of the rules come from private notes. We initially used .2206 on PHercParis4 without the outer shell loss. We corrected the settings and repeated the main comparisons with the loss on. We also replaced a rounded fiber score with an exact search, restored the original sheet labels for the “as published” check and removed a fiber measure dominated by one fiber. The changes to the strings and the check on PHerc0332 are described in [TESTS.md](../TESTS.md). On December 29 we corrected the count of the turns along the two traced sheets of PHerc0332. That changed 292 of the 93,552 stored places of every fit there and raised the scores by less than .003 ([why](../TESTS.md#a-third-scroll)).

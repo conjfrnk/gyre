@@ -3,7 +3,8 @@
 usage: python check_tables.py
 
 points.npz holds, for every finished fit, the turn it puts each graded point on, up to one constant: at the marks and fibers that people placed on PHercParis4, at the
-points of 37 published sheets of PHerc0139, at those of two sheets that people traced on PHerc0332, at those of the one published sheet of PHerc0211, and at those of the sheet of PHerc1667 that was unrolled whole, all 31 turns of it. What is right follows from that and from the rules here."""
+points of 37 published sheets of PHerc0139, at those of two sheets that people traced on PHerc0332, at those of the one published sheet of PHerc0211, and at those of the
+published sheet of PHerc1667, which goes around about 30½ times. What is right follows from that and from the rules here."""
 
 import pathlib
 
@@ -32,12 +33,18 @@ def lengths(line, along):
     return {k: np.ptp(along[line == k]) for k in np.unique(line)}
 
 
+def near(value, shift):
+    """Which points lie less than half a turn from a constant. Both are whole numbers of 1/FINE of a turn: as fractions, a point exactly half a turn off would come out right
+    or wrong by the last bit of the sum. It is wrong."""
+    return 2 * np.abs(value - shift) < FINE
+
+
 def on_sheets(value, sheet, group, correction):
-    """Share of the points that lie on their own sheet's turn, one constant for the group. Every sheet counts the same."""
-    rows = [value[sheet == n] - n - correction.get(n, 0) for n in group]
+    """Share of the points that lie on their own sheet's turn, one constant for the group. Every sheet counts the same. value: turns less the sheet's number, as stored."""
+    rows = [value[sheet == n] - FINE * correction.get(n, 0) for n in group]
     away = np.concatenate(rows)
-    shifts = np.arange(np.floor(away.min()), np.ceil(away.max()) + 1, SHIFTS)
-    return max(np.mean([(np.abs(row - shift) < 0.5).mean() for row in rows]) for shift in shifts)
+    shifts = np.arange(away.min() // FINE * FINE, away.max() + FINE, round(SHIFTS * FINE))
+    return max(np.mean([near(row, shift).mean() for row in rows]) for shift in shifts)
 
 
 def fits(data, scroll):
@@ -79,8 +86,7 @@ def people(data, name=None):
 
 def published(data, name):
     """Grades of one fit on PHerc0139."""
-    sheet = data["sheets/number"]
-    value = data[f"{name}/sheets"] / FINE + sheet
+    value, sheet = data[f"{name}/sheets"].astype(int), data["sheets/number"]
     return {"outer": on_sheets(value, sheet, OUTER, CORRECTED), "inner": on_sheets(value, sheet, INNER, {}), "outer as published": on_sheets(value, sheet, OUTER, {})}
 
 
@@ -98,12 +104,12 @@ def lone(data, name):
 
 
 def whole(data, name):
-    """Grades of one fit on PHerc1667: all 31 turns with one constant, every point the same, and then every turn the same."""
-    value, turn = data[f"{name}/turns"] / FINE, np.floor(data["turns/gone"])
-    share = right(value) / len(value)
-    middles = np.arange(value.min(), value.max() + SHIFTS, SHIFTS)
-    best = middles[np.argmax([(np.abs(value - middle) < 0.5).mean() for middle in middles])]
-    return {"right": share, "every turn alike": float(np.mean([(np.abs(value[turn == n] - best) < 0.5).mean() for n in np.unique(turn)]))}
+    """Grades of one fit on PHerc1667: the whole sheet with one constant, every point the same, and then every turn the same."""
+    value, turn = data[f"{name}/turns"].astype(int), np.floor(data["turns/gone"])
+    share = right(value, FINE) / len(value)
+    middles = np.arange(value.min(), value.max() + 1, round(SHIFTS * FINE))
+    best = middles[np.argmax([near(value, middle).mean() for middle in middles])]
+    return {"right": share, "every turn alike": float(np.mean([near(value[turn == n], best).mean() for n in np.unique(turn)]))}
 
 
 JUDGES = {"PHercParis4": people, "PHerc0139": published, "PHerc0332": traced, "PHerc0211": lone, "PHerc1667": whole}

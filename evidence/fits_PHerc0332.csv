@@ -1,17 +1,17 @@
 input,spacing_factor,steps,seed,sheet_20240618142020,sheet_20240716140050,mean,input_use_pcl_relative,loss_start_patch_dt,loss_start_track_dt,loss_weight_unattached_pcl_radius,optimizer_learning_rate,optimizer_num_training_steps,pcl_unattached_pcl_min_point_spacing,sample_count_unattached_pcls_per_step,track_exclusion_radius
-nothing added,0.1576,3000,1,0.7228,0.6740,0.6984,False,2500,2500,,0.00015,3000,,,
-nothing added,0.1576,3000,2,0.7150,0.6706,0.6928,False,2500,2500,,0.00015,3000,,,
-nothing added,0.1576,3000,3,0.7321,0.6676,0.6999,False,2500,2500,,0.00015,3000,,,
-"nothing added, the team's learning rate",0.1576,30000,1,0.7032,0.6944,0.6988,False,25000,25000,,,30000,,,
-"nothing added, the team's learning rate",0.1576,30000,2,0.6947,0.6956,0.6952,False,25000,25000,,,30000,,,
-turn numbers,0.1576,3000,1,0.8154,0.8641,0.8397,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-turn numbers,0.1576,3000,2,0.8151,0.8643,0.8397,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-turn numbers,0.1576,3000,3,0.8151,0.8659,0.8405,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers of the section by itself, strings outward alone",0.1576,3000,1,0.7211,0.8655,0.7933,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers of the section by itself, strings outward alone",0.1576,3000,2,0.7197,0.8636,0.7917,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers of the section by itself, strings outward alone",0.1576,3000,3,0.7173,0.8638,0.7905,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers, strings outward alone",0.1576,3000,1,0.8088,0.8625,0.8357,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers, strings outward alone",0.1576,3000,2,0.8081,0.8618,0.8349,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers, strings outward alone",0.1576,3000,3,0.8090,0.8619,0.8354,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
-"turn numbers, the team's learning rate",0.1576,30000,1,0.8144,0.8657,0.8401,True,25000,25000,20,,30000,0.0,16500,0.0
-"turn numbers, the team's learning rate",0.1576,30000,2,0.8144,0.8670,0.8407,True,25000,25000,20,,30000,0.0,16500,0.0
+nothing added,0.1576,3000,1,0.7228,0.6793,0.7010,False,2500,2500,,0.00015,3000,,,
+nothing added,0.1576,3000,2,0.7150,0.6756,0.6953,False,2500,2500,,0.00015,3000,,,
+nothing added,0.1576,3000,3,0.7321,0.6724,0.7023,False,2500,2500,,0.00015,3000,,,
+"nothing added, the team's learning rate",0.1576,30000,1,0.7032,0.6991,0.7012,False,25000,25000,,,30000,,,
+"nothing added, the team's learning rate",0.1576,30000,2,0.6947,0.7002,0.6975,False,25000,25000,,,30000,,,
+turn numbers,0.1576,3000,1,0.8154,0.8693,0.8424,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+turn numbers,0.1576,3000,2,0.8151,0.8695,0.8423,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+turn numbers,0.1576,3000,3,0.8151,0.8711,0.8431,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers of the section by itself, strings outward alone",0.1576,3000,1,0.7211,0.8704,0.7957,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers of the section by itself, strings outward alone",0.1576,3000,2,0.7197,0.8685,0.7941,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers of the section by itself, strings outward alone",0.1576,3000,3,0.7173,0.8687,0.7930,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers, strings outward alone",0.1576,3000,1,0.8088,0.8678,0.8383,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers, strings outward alone",0.1576,3000,2,0.8081,0.8667,0.8374,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers, strings outward alone",0.1576,3000,3,0.8090,0.8670,0.8380,True,2500,2500,20,0.00015,3000,0.0,16500,0.0
+"turn numbers, the team's learning rate",0.1576,30000,1,0.8144,0.8709,0.8426,True,25000,25000,20,,30000,0.0,16500,0.0
+"turn numbers, the team's learning rate",0.1576,30000,2,0.8144,0.8719,0.8432,True,25000,25000,20,,30000,0.0,16500,0.0
