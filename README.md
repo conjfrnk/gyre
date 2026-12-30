@@ -138,7 +138,7 @@ That was on a Mac. On Linux it found 35304 points and 86512 links, and the last 
 
 One folder belongs to one scan and one prediction, and to one run at a time. If a store changes under the same address, take a new folder.
 
-Tests, about two minutes: `python -m unittest -v test_turn_numbers test_spacing test_surfaces`. Runs on macOS and Linux. The command for a whole section above, with `--z 3072 3328 --coarse`, took 19 minutes on Ubuntu 24.04 with 8 virtual processors. Of the 225,080 points that hang together there, 225,053 were also found on the Mac, and all but 18 of these have the same number up to one shift.
+Tests, about two minutes: `python -m unittest -v test_turn_numbers test_spacing test_part test_surfaces`. Runs on macOS and Linux. The command for a whole section above, with `--z 3072 3328 --coarse`, took 19 minutes on Ubuntu 24.04 with 8 virtual processors. Of the 225,080 points that hang together there, 225,053 were also found on the Mac, and all but 18 of these have the same number up to one shift.
 
 ## Use them in the spiral fit
 

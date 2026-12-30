@@ -264,6 +264,15 @@ We had set minimum scores of .83 for the mean and .75 for the new part. Both hel
 
 The numbers for this fit are cut from the taller run. With those of the section numbered by itself, .79 of the points are right after 3,000 steps (.80, .79, .79, strings outward alone).
 
+**The whole-scroll file in this section.** A fit over a few slices drops most points of a file for a whole scroll, unless [`part.py`](part.py) cuts the file first. We ran one fit of each kind, 3,000 steps, start 1, with the settings of the fits above. Before the fits we had asked for .82 with the cut file.
+
+| counts of the whole scroll | sheet 20240716140050 | sheet 20240618142020 | mean |
+|---|---|---|---|
+| as they are | .840 | .783 | .812 |
+| cut with `part.py` | .873 | .815 | **.844** |
+
+The file made for the section got .842, .842 and .843 in its three starts, and tracks alone .701, .695 and .702. Those ran on the rented card and the two new fits on an M1 Max. Where we have the same fit from both, on PHercParis4, they differ by up to .014. The results of the two new fits are not in the evidence folder.
+
 We left out a change to the weights for lines. On three places we had not graded before, the lighter weights gave .90 against .91.
 
 ## The published sheet of PHerc1667
