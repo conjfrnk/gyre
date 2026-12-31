@@ -285,7 +285,7 @@ PHerc1667 was unrolled completely in 2026. The reference sheet runs from the rim
 
 Counting took 8.5 minutes on an M1 Max. **It is wrong at the rim:** on the four outermost turns that have more than a few points 0, .02, .62 and .61 of them are right. From the seventh turn on, counted from outside, every turn has at least .87.
 
-Three things favor us here. No surface prediction is published for this scroll, so we made one with the team's released model m7, and that model was trained on pieces of this scroll, among others. No center line is published, so we took the middle of the published sheet itself, where otherwise a person draws one. And points of the sheet that run through air, where the scan has no papyrus, do not count.
+Three things favor us here, or may. No surface prediction is published for this scroll, so we made one with the team's released model m7. Which scrolls it learned from is not published, so read the grades as if it had seen this one. No center line is published, so we took the middle of the published sheet itself, where otherwise a person draws one. And points of the sheet that run through air, where the scan has no papyrus, do not count.
 
 **In the fit.** We asked for a gain of at least .05 in the mean of three short starts and in the long fit, start 1. The table averages three starts at 3,000 steps and two at 30,000. Parentheses give each start with tracks alone where they differ. [Every start](#the-fits-one-by-one) is listed below.
 
