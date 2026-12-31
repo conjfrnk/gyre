@@ -6,11 +6,15 @@ Gyre counts the turns between points on the papyrus of a scanned scroll. It writ
 
 **In the spiral fit.** On one 5.5 mm section of PHercParis4 we checked the fit against 286 marks placed by hand. With the team's default inputs the fit got 71% right without our counts and **96% with them**, at the same settings. With half the samples and the fitter's own weight and point spacing, still without our counts, it got 82%. Each number is the mean of three starts at 30,000 steps. We allowed one shift for each of the 34 strings of marks. This addresses the team's [open problem](https://scrollprize.org/2026_open_problems) of automating relative winding annotations.
 
+**On the scrolls of the Grand Prize.** On December 30 we ran the fit on one section of seven scrolls we had not fitted before, with one start each and a second one on two of them. The test lines join small patches of traced sheets that are not ours. A line is right if the fit has as many turns between its ends as there are layers. With our counts the fit got more right than the best of three fits without them on **six of the seven** scrolls and less on one. Averaged over the scrolls it is **73% against 46%**, and the straight distance alone, which counts nothing, gets 76%. Over all 453,745 lines together it is 80% with our counts, 38% without and 73% for the distance. Two scrolls have 70% of these lines. On the other five together it is 60%, 44% and 73%.
+
+Across four or more layers our fits average 45%, the best fits without our counts 11% and the distance 48%. After the scores we split the scrolls by an earlier test of our counts alone on the same lines. On the three that passed it, our fits average 87% of the long lines, on the other four 14%. [Every scroll and the rules](TESTS.md#seven-more-scrolls-of-the-grand-prize-in-the-fit)
+
 **As surfaces, a first step.** One run over 82 mm of PHerc1667 made 884 cm² in 38 turns, 837 cm² of it connected. We held out one section until the program was frozen. There 68.7% of the published papyrus had our surface in the right place. On a second scroll, PHerc0332, it was 62% of each of two traced sheets. We had asked for 80%, so both tests failed. At twelve places of PHerc1667 drawn by lot, a public ink model finds 70% of the published ink on our surface. [Pictures and grades](#surfaces-from-the-counts)
 
 **Start here:** [Try the ready-made counts](ready-made) · [Run it yourself](#try-it) · [Use the counts in a fit](#use-them-in-the-spiral-fit) · [Download the surfaces](https://github.com/conjfrnk/gyre/releases) · [All tests, with the ones that failed](TESTS.md)
 
-The [ready-made counts](ready-made) cover five sections and all 73 mm of PHerc0332. `python evidence/check_tables.py` checks our fit scores with NumPy alone, without a scan. The counts for 82 mm of PHerc1667 are with the [surfaces](https://github.com/conjfrnk/gyre/releases).
+The [ready-made counts](ready-made) cover five sections and all 73 mm of PHerc0332. Those of the [seven Grand Prize sections](https://github.com/conjfrnk/gyre/releases/tag/prize-scrolls) are a download. `python evidence/check_tables.py` checks our fit scores with NumPy alone, without a scan, and so does `check_prize_scrolls.py` in [evidence/prize-scrolls](evidence/prize-scrolls). The counts for 82 mm of PHerc1667 are with the [surfaces](https://github.com/conjfrnk/gyre/releases).
 
 ## What the counts do for the spiral fit
 
@@ -30,10 +34,18 @@ A point counts if the error is less than half a turn after alignment. We allow o
 | PHerc0139 | 25 published outer sheets | .38 | **.70** | .36 | **.70** |
 | | 12 published inner sheets | .41 | **.80** | .56 | **.80** |
 | PHerc0332 | two sheets that people traced | .70 | **.84** | .70 | **.84** |
-| PHerc0211 | one published sheet near the center | .55 | **.96** | .47 | **.96** |
+| PHerc0211, a scroll of the 2027 Grand Prize | one published sheet near the center | .55 | **.96** | .47 | **.96** |
 | PHerc1667 | 887,192 points across about 30½ turns of one sheet | .25 | **.91** | .56 | **.91** |
 
 This table averages three starts at 3,000 steps. At 30,000 steps it averages three on PHercParis4 and two on the other scrolls. [Every start](TESTS.md#the-fits-one-by-one) is listed. On PHerc0332 we took the numbers from a 22 mm run. On PHerc1667 the center line came from the published sheet itself and the surface model had seen parts of the scroll.
+
+### On seven more scrolls of the Grand Prize
+
+![Share of the lines that are right on seven scrolls](pictures/prize-fits.png)
+
+*One section of 576 slices each, 3,000 steps, start 1. A line runs between two traced patches of [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k). We counted the layers between them in the same surface prediction that our program reads. All lines of a pair of patches get the count that at least 80% of them show. A line is right if the fit has that number of turns to within half a turn.*
+
+Every scroll we fitted is here. Before the first of these fits was graded we added to the rules three times. One of these changes let in three of the six scrolls that gained. [The table, the changes and what the lines cannot show](TESTS.md#seven-more-scrolls-of-the-grand-prize-in-the-fit)
 
 ### What it looks like on the papyrus
 
@@ -102,6 +114,7 @@ It ends with
 
     35307 points, 86513 links
     numbers over 55 turns; 96.3% of the points hang together, 96.0% are good enough for the 1342 strings
+    All of it is written. The marks firm come last, in hours at worst; to stop here loses only them
 
 That was on a Mac. On Linux it found 35304 points and 86512 links, and the last line was the same.
 
@@ -134,6 +147,7 @@ That was on a Mac. On Linux it found 35304 points and 86512 links, and the last 
 - `--within VOXELS`: only a box around the center line that reaches so far to each side, up to the next whole blocks. For a first try.
 - `--tracks`: the `.vctracks` folder of the spiral fit, on the grid of the level. Tracks tie the numbers together over longer ways. No result here used them unless it says so.
 - `--workers`: cubes solved at once, by default two fewer than the processor has cores. Plan about 3 GB of memory for each and 8 GB for the program itself, and more if the store has blocks of more than 256 slices.
+- `--no-firm` ends when the numbers are written, without the marks `firm` ([what they are](#limits)). On one section of 2,100 cubes the numbers took 5 minutes after the cubes, and the marks were not done after 3 hours.
 - `--keep` keeps blocks of the scan and prediction at the main level. Without it overlapping cubes fetch the same blocks repeatedly.
 
 One folder belongs to one scan and one prediction, and to one run at a time. If a store changes under the same address, take a new folder.
@@ -183,7 +197,7 @@ It also compares the lower with the higher slices of every sector, and prints a 
 
     python spacing.py relative_windings.json lasagna_inputs/las_008_grad_mag.ome.zarr
 
-This adds up the spacing field between the ends of each outward string spanning at least eight turns. At least 60% of the samples must have values. Only the distance across slices counts. It prints the factor that makes the field agree with the strings. In one PHercParis4 run with tracks at 3,000 steps, start 1, .25 and .1705 both gave .64 on marks. They gave .81 and .79 on fibers. So there our choice of the factor did not hold back the fit without strings. We have no such pair at full length.
+This adds up the spacing field between the ends of each outward string spanning at least eight turns. At least 60% of the samples must have values. Only the distance across slices counts. It prints the factor that makes the field agree with the strings. In one PHercParis4 run with tracks at 3,000 steps, start 1, .25 and .1705 both gave .64 on marks. They gave .81 and .79 on fibers. So there our choice of the factor did not hold back the fit without strings. On PHerc0211 a Mac gave .55 with .25 and .56 with .17, once each. The card had given .59, .59 and .47 with our factor. We have no such pair at full length.
 
 | Section | Current `dense_grad_mag_factor` estimate | Turns the field counts at .25 per turn counted by our strings |
 |---|---|---|
@@ -217,8 +231,9 @@ We compared the numbers alone with four other programs using [the same nearest s
 
 - The prediction must be a mask: every value above 0 counts as papyrus. A map of probabilities needs a threshold first.
 - The scan and the prediction must have the same voxels at the levels that are used.
-- **Scope of the fits.** Each covers 576 slices. None uses verified patches. Only PHercParis4 was tested with the team's machine traces and winding model. Both sides of each main comparison used the same spacing factor estimated from our numbers. We also tried .25 in one short control on PHercParis4.
-- **Inputs differ.** On PHercParis4 and PHerc0139 the program used the scan and surface prediction down to 4.8 µm. On the other three we used `--coarse`. On PHerc0332 the numbers came from a taller run. For the fit on PHerc1667 we took the center line from the published sheet and made a prediction with a model trained in part on that scroll.
+- **Scope of the fits.** Each covers 576 slices. None uses verified patches. Only PHercParis4 was tested with the team's machine traces and winding model. In the table of five scrolls both sides used the same spacing factor, estimated from our numbers. Without our strings we also tried the fitter's own .25 on PHercParis4 and .25 and .17 on PHerc0211, once each in short fits. They came no closer to the fits with our strings. On the seven scrolls of December 30 every scroll had all three factors.
+- **The scrolls of December 30** had one start for each fit and 3,000 steps. On PHerc1447 and PHerc0358 we repeated two fits with a second start, and the scores moved by .012 at most. The test lines are short, and the straight distance alone gets more of them right on average than our fits. On four of the seven the fit is not good yet, with or without our strings. By themselves our counts failed our test on six of eleven Grand Prize scrolls ([table](TESTS.md#the-other-scrolls-of-the-grand-prize)).
+- **Inputs differ** in the table of five scrolls. On PHercParis4 and PHerc0139 the program used the scan and surface prediction down to 4.8 µm. On the other three we used `--coarse`. On PHerc0332 the numbers came from a taller run. For the fit on PHerc1667 we took the center line from the published sheet and made a prediction with a model trained in part on that scroll.
 - **What has seen what.** The weights in `prices.json` were learned from the published sheets of PHerc0139, slices 3072 to 3648. The four for lines were then scaled by one factor, chosen on slices 8448 to 9024 of PHercParis4. The team's winding model was trained on both scrolls, and the surface predictions may have been.
 - It depends on the place. On that other section of PHercParis4 the program has .98 of the marks and .72 of the fibers, where known, and .91 and .63 of all points. Its last 64 slices were numbered with part of the scan missing.
 - Our strings give relative counts. Our check without a shift covers 48 marks on one line of PHercParis4. Agreement there does not establish the count from the center elsewhere.
@@ -226,7 +241,7 @@ We compared the numbers alone with four other programs using [the same nearest s
 - Along damaged places almost nothing ties the two sides together. There the numbers can be off by one whole turn over a large area.
 - On the outer turns of PHerc1667 our count drifts. Most wrong numbers there are one turn too low, and some are two or three too low ([how much](TESTS.md#the-surfaces-of-pherc1667)).
 - Where the prediction shows no sheet, there is no number. Smaller pieces of the network are in `numbers.npz` only.
-- `firm` warns of places where little is known. It does not find statements that are wrong together, as at a sharp fold that is joined one turn off.
+- `firm` warns of places where little is known. It does not find statements that are wrong together, as at a sharp fold that is joined one turn off. It is worked out last and can take hours on a large section. The numbers are written before it, so you can stop there, or leave it out with `--no-firm`.
 
 ## License
 

@@ -1,0 +1,18 @@
+direction: unknown, {"around": 0, "in": 0, "out": 0, "heights": 0, "longest": 1.0015654206936497}, counted as ACW
+numbers over 81 turns; 88.9% of the points hang together, 88.0% are good enough for the 20554 strings
+PHerc0125: pairs {"taken": 56, "way out unclear": 3, "counts disagree": 110, "odd spacing": 0, "loop does not close": 0}, 123712 lines, sheets apart {"1": 18, "2": 15, "3": 9, "4": 7, "5": 3, "6": 2, "9": 2}, 14.4 voxels a sheet, 31 loops close, 5 groups of patches
+
+PHerc0125: HOLDS. 56 pairs, 123712 lines, known 0.824; right of all 0.733, right where known 0.890, pairs mostly right 0.821
+  best round spiral, 13.5 voxels a turn: right of all 0.628, right where ours is known 0.630
+    1 apart: 41012 lines, ours 0.778, round spiral 0.775
+    2 apart: 35686 lines, ours 0.750, round spiral 0.661
+    3 apart: 23655 lines, ours 0.727, round spiral 0.534
+    4 apart: 13740 lines, ours 0.672, round spiral 0.472
+    5 apart: 4857 lines, ours 0.646, round spiral 0.410
+    6 apart: 4668 lines, ours 0.531, round spiral 0.269
+    9 apart: 94 lines, ours 0.245, round spiral 0.032
+
+PHerc0125 14848 to 15424: 42 of 42 patches, 125420 nodes of 125420 traced, known 0.846
+  ours                 HOLDS right of all 0.790, right where known 0.934, patches at least .9 right 0.19
+  one number for all         right of all 0.846, right where known 1.000, patches at least .9 right 0.21
+  the angle alone            right of all 0.835, right where known 0.987, patches at least .9 right 0.21

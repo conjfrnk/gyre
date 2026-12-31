@@ -2,7 +2,7 @@
 
 We chose test sections before numbering them. These are our notes on when we set the rules and [what changed after we saw scores](evidence/README.md#when-the-rules-were-written). On December 28 we changed how the numbers go into strings after seeing results on PHercParis4. We also changed some scoring rules and added comparisons. The tests below include failures.
 
-**How we score a fit.** We align the fitted counts to the reference points. A point is right if its error is less than half a turn after the shift. We choose the shift that gets the most right within each group below. Missing numbers count as wrong unless the table says “where known.”
+**How we score a fit** on the first five scrolls. We align the fitted counts to the reference points. A point is right if its error is less than half a turn after the shift. We choose the shift that gets the most right within each group below. Missing numbers count as wrong unless the table says “where known.”
 
 - *Published sheets of PHerc0139.* We score 37 sheets, with a shift for all 25 outer sheets (w035 to w059) and another for all 12 inner sheets (w023 to w034). We try shifts in steps of .05 turns. Every sheet counts equally within its group.
 - *Marks on PHercParis4.* There are 286 marks on 34 strings in the team’s `relative_windings.json`. Consecutive marks differ by one turn, for 252 steps in all. Each string gets its own shift. The longest spans 50 turns.
@@ -10,7 +10,7 @@ We chose test sections before numbering them. These are our notes on when we set
 - *Traced and published sheets.* PHerc0332 has two traced sheets, each with its own shift. We average their scores. PHerc0211 has one sheet here. On PHerc1667 all 887,192 graded points of the published sheet share one shift, with equal weight per point.
 - *Fibers* on PHercParis4: 31 stretches of 19 fibers that people traced around the scroll (`eval_fibers`), between a quarter turn and 1.2 turns long, 8,168 points. One shift for each stretch. A round spiral with the spacing that suits the marks best has .14.
 
-**Which fits.** The main tables use 576 slices and no verified patches. We ran 90 fits of 3,000 steps with a learning rate of .00015 and 37 of 30,000 steps using the fitter's learning rate. All 127 ran on one rented card. Only PHercParis4 has a shell file. All the card fits there use the shell loss. Where we set the winding pair counts we used 48,000 each for relative and density pairs, except for two checks at 128,000 each. The default input rows leave both counts to the fitter. With tracks and the winding model at 3,000 steps, start 1, the marks scored .65 at 48,000 and .67 at 128,000.
+**Which fits.** This is about the first five scrolls. [Seven more](#seven-more-scrolls-of-the-grand-prize-in-the-fit) have their own section. The main tables use 576 slices and no verified patches. We ran 90 fits of 3,000 steps with a learning rate of .00015 and 37 of 30,000 steps using the fitter's learning rate. All 127 ran on one rented card. Only PHercParis4 has a shell file. All the card fits there use the shell loss. Where we set the winding pair counts we used 48,000 each for relative and density pairs, except for two checks at 128,000 each. The default input rows leave both counts to the fitter. With tracks and the winding model at 3,000 steps, start 1, the marks scored .65 at 48,000 and .67 at 128,000.
 
 **What the fibers cannot see.** A fiber tests whether a fit stays on one turn along a sheet. It cannot tell how many turns lie between sheets. At 30,000 steps on PHercParis4, start 1, the fit with tracks scored .82 on fibers. Multiplying its radial counts by .6 raised the score to .96. Read the fiber scores alongside the marks.
 
@@ -296,6 +296,15 @@ Three things favor us here. No surface prediction is published for this scroll, 
 
 Long turns count more here. Giving each turn equal weight, the three short fits averaged .20 with tracks and .80 with our strings. At 30,000 steps, start 1 scored .41 and .80. The four outermost turns pull ours down.
 
+**The counts of 82 mm in this section.** The [releases](https://github.com/conjfrnk/gyre/releases) have counts of 82 mm of this scroll. We ran one fit with them as they are and one with the file cut first by [`part.py`](part.py), 3,000 steps, start 1, on an M1 Max. Before the fits we had asked for .89 with the cut file.
+
+| counts of 82 mm, in the fit | right, of 887,192 points |
+|---|---|
+| as they are | .62 |
+| cut with `part.py` | **.91** |
+
+The counts made for this section got .91 in all three starts, on a rented card. The fitter dropped 40,037 of the 50,438 strings of the uncut file and none of the cut one. We had guessed about .85 for the uncut file, so the loss is much larger than we thought. Both fits had the center line that the counts of 82 mm were made with. The earlier fits had the one from the published sheet. The results of these two fits are not in the evidence folder.
+
 ## A scroll of the Grand Prize
 
 PHerc0211 is eligible for the 2027 Grand Prize. It has the m7 prediction only and a scan of 9.4 µm, so the program ran with `--level 0 --coarse`, unchanged. The judge is the one sheet that is published in the section: one and a half turns, 318 to 971 voxels from the center line, where papyrus reaches to about 3,160. Fixed beforehand: it holds if .60 or more of its points are right and at least twice what the best round spiral has. One run, one grade:
@@ -315,7 +324,100 @@ PHerc0211 is eligible for the 2027 Grand Prize. It has the m7 prediction only an
 
 *PHerc0211 near the middle of the section. At the upper right the sheet passes twice, one turn apart. The fit with tracks counts about three turns there. The percentages are for the whole sheet in the section. The picture shows start 1 at 30,000 steps. The table averages two starts.*
 
+**With other spacing factors.** Both sides of this table used the factor from our strings, .0896. On December 30 we ran the fit alone again with two others, start 1, 3,000 steps, on a Mac. The fitter's own .25 gave .55 and .17 gave .56. With ours the card had given .59, .59 and .47 in its three starts. One start for each factor cannot show small differences.
+
 This is one sheet, near the center. Nobody has published another one here, so further out only the number of turns could be checked, not which turn is which: against a plain count of the bright layers in the scan, ring by ring from 200 to 2,700 voxels, it is within 6% in nine of ten rings and 13% too low in one.
+
+## Seven more scrolls of the Grand Prize, in the fit
+
+On December 30 we ran the team's fitter on one section of 576 slices on seven Grand Prize scrolls that we had not fitted before that day. **With our strings the fit got more lines right than the best of three fits without them on six scrolls, by .185 to .629. On PHerc0813 it got fewer, by .073.** On average 73% of the test lines are right with our strings and 46% with the best fit without them. The straight distance alone gets 76%. Over all 453,745 lines together it is 80% with our strings, 38% with the best fit without them and 73% by the distance. PHerc1447 and PHerc0800 have 70% of these lines. On the other five scrolls together it is 60%, 44% and 73%.
+
+![Share of the lines that are right on seven scrolls](pictures/prize-fits.png)
+
+| scroll | pairs | lines | even spiral tuned on these lines, no fit | no strings, factor .25 | no strings, .17 | no strings, our factor | **our strings** | gain over the best without | 95% of the draws | our counts alone |
+|---|---|---|---|---|---|---|---|---|---|---|
+| PHerc1447 | 156 | 162,066 | .595 | .267 | .267 | .262 | **.896** | +.629 | +.545 to +.704 | hold |
+| PHerc0800 | 68 | 155,836 | .777 | .443 | .430 | .437 | **.870** | +.428 | +.305 to +.544 | hold |
+| PHerc0358 | 30 | 56,457 | .668 | .367 | .369 | .361 | **.554** | +.185 | +.048 to +.339 | fail |
+| PHerc1203 | 17 | 36,211 | .762 | .359 | .357 | .421 | **.643** | +.222 | +.067 to +.399 | fail |
+| PHerc1218 | 13 | 9,559 | .777 | .564 | .543 | .565 | **.783** | +.218 | +.023 to +.404 | fail |
+| PHerc1545 | 10 | 11,400 | .857 | .613 | .616 | .562 | **.915** | +.299 | +.127 to +.506 | hold |
+| PHerc0813 | 10 | 22,216 | .657 | .441 | .425 | .505 | **.433** | -.073 | -.238 to +.077 | fail |
+
+**Across four layers or more** the fit with our strings beats the best one without them on four scrolls of seven. That would be too few by the rule we had set for all lines:
+
+| scroll | our counts alone | pairs | lines | best fit without our strings | straight distance | the same, divisor tuned on these lines | **our strings** | our strings, every pair with the same weight |
+|---|---|---|---|---|---|---|---|---|
+| PHerc1447 | held | 46 | 62,301 | .051 | .479 | .479 | **.899** | .776 |
+| PHerc0800 | held | 11 | 9,045 | .017 | .428 | .586 | **.828** | .638 |
+| PHerc1545 | held | 2 | 295 | .000 | .369 | .708 | **.895** | .893 |
+| PHerc0358 | failed | 9 | 21,289 | .004 | .438 | .559 | **.530** | .501 |
+| PHerc1203 | failed | 1 | 450 | .531 | .680 | .716 | **.007** | .007 |
+| PHerc1218 | failed | 4 | 918 | .176 | .322 | .480 | **.015** | .024 |
+| PHerc0813 | failed | 1 | 2,139 | .001 | .624 | .721 | **.000** | .000 |
+| **mean, all seven** | | | | .112 | .477 | .607 | **.453** | .406 |
+| **mean, the three that held** | | | | .023 | .425 | .591 | **.874** | .769 |
+| **mean, the four that failed** | | | | .178 | .516 | .619 | **.138** | .133 |
+
+- **We chose this split after the scores,** both the four layers and the two groups of scrolls. The test of our counts alone was scored before the fits, but it uses the same lines.
+- **Averaged over the scrolls the straight distance is a little ahead of us here, too.** It is the length of a line divided by 16 voxels, the spacing the fitter starts with. From one layer to the next it gets .91 to .99. With a divisor tuned on these long lines it is behind our fits on the three scrolls that held and ahead on the four that failed.
+- **On PHerc1203, PHerc1218 and PHerc0813 our strings make the long lines worse** than the best fit without them, with 3 lines right against 239, 14 against 162 and 0 against 2.
+- **Some rows rest on very little.** PHerc1203 and PHerc0813 have one pair each. The two pairs of PHerc1545 share a patch.
+
+**The test lines.** ATLAS-15k is a public set of small patches of traced sheets, made by somebody else. We draw straight lines from one patch to another that lies over it and count the layers in between. We count them in the m7 prediction, which our program and the tracks read too. A pair of patches is used if at least 30 lines can be counted, 80% of them give the same count and neither the spacing nor the other pairs contradict it. That leaves 304 of 1,173 pairs on these scrolls. Every line of a pair then has to show the count of the pair. A line is right if the fitted turns of its two ends, corrected for the angle between them, differ by that count to within half a turn. No shift is allowed.
+
+**Four fits for each scroll,** one start each in the tables, 3,000 steps, no verified patches. Three have tracks and no strings of ours. Their spacing factors are the fitter's own .25, .17 as on the scrolls we knew, and the one from our strings. The fourth fit has our strings and that last factor. We compare it with the best of the other three. Against the fit with the same factor the mean gain is .283, against the best of the three it is .273. PHerc0800 was also fitted on a Mac with our factor. It got .869 with our strings and .419 without.
+
+**A second start on two scrolls.** The same evening we repeated two of the fits on PHerc1447 and PHerc0358 with another random seed, on a Mac and not on the rented card: the one with our strings and the best one without them. PHerc1447 got .893 with our strings and .279 without, after .896 and .267 in the first start. PHerc0358 got .563 and .359, after .554 and .369. We chose the two scrolls after the first scores. All tables here show the first start, and the other five scrolls have only that one.
+
+**The rules, and one change that mattered.** We wrote the rules that morning, before any of these fits. By then the counts of three of these scrolls already had scores. A scroll was fitted if its winding direction was known and it had ten pairs of patches or more, whether its count had passed or failed. Our strings help on a scroll if they add .05 or more. They help overall if they do so on two thirds of the scrolls and on at least four, with a mean gain of .10 or more. At 10:53 am we changed one rule. By then the counts of seven of the eleven scrolls had scores, and a second section of PHerc1447 had failed. Too few scrolls showed their direction in our own lines, so we also took it from the public catalog. That let in PHerc0358, PHerc1218 and PHerc1545, and our strings helped on all three. **Without that change we would have fitted four scrolls and helped on three, one short of the four we asked for.** The rule of 8:38 am could also be read as four fitted, not four helped. We settled that at 10:27 am, before any fit was graded. The mean gain on those four is .301. At 11:36 am we added the two fits with other factors and gave up more starts for them. The first fit was graded at 12:16 pm.
+
+**What these lines cannot show:**
+
+- **Most are short and lie where the layers are regular.** Over all lines the straight distance gets 76% right on average without counting anything, more than our fits. The best even spiral, with 108 spacings around two center lines tried on these same lines, gets 73%. Around another center one can do better still. Neither gives turns that follow the papyrus. So the test shows that our strings help the fit. It does not show that the fit is good everywhere.
+- **They read the same prediction as our counts.** A layer missing there is missing in both. They say nothing about damaged places or about the count from the center to the outside.
+
+**What else to keep in mind:**
+
+- **Part of the gain is the spacing as a whole.** We stretched every fit without our strings by the one factor that suits these lines best. The best of them then gets 63% on average. Our fits, not stretched, stay ahead by .05 or more on five scrolls, and the mean gain is .094. That is less than the .10 our rule asks for. On PHerc0358 and PHerc0813 the stretched fits without our strings are ahead, by .206 and .261.
+- **It depends on our counts.** Over all lines, on the three scrolls where they [held by themselves](#the-other-scrolls-of-the-grand-prize), the fit gets 89% on average and the tuned even spiral 74%. On the four where they failed it is 60% and 72%. We split the scrolls this way after the grades.
+- **On PHerc0358, PHerc1203, PHerc1218 and PHerc0813 the fit is not good yet,** with or without our strings.
+- **PHerc0813 has ten pairs and one start.** If we draw whole pairs again and again, the middle 95% of the draws run from -.238 to +.077. We cannot tell harm from chance there.
+- **With the same weight for every pair of patches** the mean gain over the best fit without them is .264 and over the one with the same factor .270, and the same six scrolls gain .05 or more. PHerc1218 then gains only .063.
+- **The spacing factors from our strings are small here,** .055 to .123. The lines between the patches ask for more, .154 to .219. We do not know which side is off. With .25 or .17 in place of ours the fits without our strings move by .081 at most.
+
+Left out by the rules: PHerc0125, whose direction neither our lines nor the catalog give; PHerc0826, with 8 pairs; PHerc0191, with 2 pairs; PHerc0257, with 2 pairs; the second section of PHerc1447, whose published sheets change from layer to layer; PHerc0268, which has no count.
+
+## The other scrolls of the Grand Prize
+
+On December 30 we ran the program on one section of 576 slices on eleven of the other twelve Grand Prize scrolls, with `--level 0 --coarse`, the public m7 prediction and public center lines. For PHerc0125, PHerc0358, PHerc0800, PHerc0813, PHerc0826 and PHerc1203 these are the team's. For PHerc0191, PHerc0257, PHerc1218, PHerc1447 and PHerc1545 they are [Alexey Drobkov's](https://github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici) (MIT). The way it counts was not changed. On most of them we left out the marks `firm`, which no score here reads. We chose each section where the ATLAS-15k patches that lie wholly in it have the largest area, before any run. We wrote the rules that night. After a review we repaired the judges three times before the first count was scored at 3:11 am. **Five of eleven scrolls hold and six fail.** Each section has one score, and all of them are in the table.
+
+**The judge** uses the same lines between the patches of [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) (MIT, Samir Lerognon) as [above](#seven-more-scrolls-of-the-grand-prize-in-the-fit). Our numbers at both ends of a line have to differ by just the count of its pair of patches, corrected where the line crosses angle zero. A line without a number of ours counts as wrong. The control is the best of many evenly wound spirals, tuned on these lines. It has a number everywhere.
+
+**A section holds** if .60 or more of all lines are right and, where we have a number, we make at most half the errors of that spiral. Also .60 or more of the points on the patches must have their patch's usual number.
+
+| section | direction | pairs | lines | ours, all | even spiral, all | ours, where there is a number | even spiral, there | patch nodes | result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PHerc1447 | ACW | 156 | 162,066 | .775 | .534 | .945 | .529 | .785 | **holds** |
+| PHerc0800 | CW | 68 | 155,836 | .703 | .657 | .900 | .660 | .802 | **holds** |
+| PHerc0125 | unknown, scored as ACW | 56 | 123,712 | .733 | .628 | .890 | .630 | .790 | **holds** |
+| PHerc1545 | ACW by the catalog | 10 | 11,400 | .736 | .764 | .906 | .758 | .716 | **holds** |
+| PHerc0191 | CW by the catalog | 2 | 5,882 | .743 | .792 | .940 | .790 | .758 | **holds** |
+| PHerc0358 | ACW by the catalog | 30 | 56,457 | .369 | .589 | .474 | .594 | .803 | fails |
+| PHerc1203 | CW | 17 | 36,211 | .503 | .640 | .666 | .645 | .638 | fails |
+| PHerc1218 | unknown, scored as ACW | 13 | 9,559 | .697 | .677 | .819 | .683 | .788 | fails |
+| PHerc0813 | CW | 10 | 22,216 | .406 | .586 | .557 | .595 | .696 | fails |
+| PHerc0826 | unknown, scored as ACW | 8 | 3,386 | .067 | .547 | .091 | .561 | .800 | fails |
+| PHerc0257 | CW by the catalog | 2 | 2,808 | .208 | .675 | .279 | .685 | .683 | fails |
+
+- **On the points of the patches a single number for the whole scroll scores higher than ours,** because most of the patch area belongs to patches narrower than a turn. That test only catches numbers that slip along a sheet. The lines are the real test.
+- **Not every pass is a strong one.** On PHerc1545 and PHerc0191 the even spiral gets more of all lines right, because it has a number everywhere. PHerc0191, PHerc0826 and PHerc0257 have fewer than ten pairs, so their scores say little either way.
+- **What the lines cannot show.** The count between patches comes from the same prediction that our program reads. A sheet missing there is missing in both. Most lines are one to three sheets long, in places where the prediction is clean. They say nothing about damaged places, about the count from the center to the outside, or about groups of patches that no line joins.
+- **The direction** of the winding comes from lines that go all the way around. We asked for five of them at three heights and 80% agreement. At 10:53 am seven of these scrolls and the second section of PHerc1447 had scores. Then we decided to take the direction from the public catalog where these votes fall short. Scores that were there stayed. PHerc0125, PHerc0826 and PHerc1218 had been scored as `ACW`, with the direction unknown. The catalog says `CW` for PHerc1218. We numbered it once more that way for the fits, and the share of right lines stayed .697. The scores hardly depend on the direction, but a fit does.
+- **PHerc0268 has no score.** Its section takes 42 GB, more than our disk had free. It has only four pairs of patches. We stopped before there was a number.
+- PHerc1447 has a second section because three sheets of a full turn are published there. That section fails. Of 330,291 points .368 are right after one shift, and .643 where we have a number. The best even spiral gets .080. Calling each sheet by one number gets .637.
+
+[The pages of the judges](evidence/prize-scrolls) hold every number of this table.
 
 ## Beside other programs
 
@@ -338,11 +440,11 @@ The other sections of this page count ours by another rule: a point has a number
 **Others feed the spiral fit as well.** [vesuvius-wraps](https://github.com/axquiles/vesuvius-wraps) writes a `winding_inference` store and relative windings, [sheetvote](https://github.com/samvsnvsn/sheetvote) writes patches for 13 prize scrolls, and turncount and scrollturns have run the fit with their files. Each reports a gain, on other slices and by other measures than ours. We have not graded the first two. turncount found before us that the fit without help has the wrong spacing, and corrects it with the best constant for the marks. What is different here:
 
 - The program counts whole stacks of layers at once and ties the counts together by following sheets around folds and across gaps, from the older surface predictions that nearly every scroll has.
-- The fits compare these numbers with the inputs the team already has. The [evidence](evidence) includes the fitted turns at each graded point. It does not include the other programs' files or the grades of the numbers alone.
+- The fits compare these numbers with the inputs the team already has. The [evidence](evidence) includes the fitted turns at each graded point. It does not include the other programs' files. It has the scores of our numbers alone for the eleven scrolls of December 30 only.
 
 ## The fits one by one
 
-These are all 127 card fits in the [evidence](evidence). The factor is `dense_grad_mag_factor`. The 3,000 step fits used a learning rate of .00015. The 30,000 step fits used the fitter's own learning rate. “Strings outward alone” means the file before the [change of December 28](#strings-that-go-around). “Our points with the turns of the fit alone” means that the fit with tracks supplied the labels at our points. On PHercParis4, “nothing added” means tracks alone and “turn numbers” alone means tracks with both kinds of strings. The rows for the team's default inputs use the winding model and machine traces without tracks. All card fits here on PHercParis4 include the shell loss.
+These are the 127 card fits on the first five scrolls in the [evidence](evidence). The 28 of December 30 have [their own table](#seven-more-scrolls-of-the-grand-prize-in-the-fit). The factor is `dense_grad_mag_factor`. The 3,000 step fits used a learning rate of .00015. The 30,000 step fits used the fitter's own learning rate. “Strings outward alone” means the file before the [change of December 28](#strings-that-go-around). “Our points with the turns of the fit alone” means that the fit with tracks supplied the labels at our points. On PHercParis4, “nothing added” means tracks alone and “turn numbers” alone means tracks with both kinds of strings. The rows for the team's default inputs use the winding model and machine traces without tracks. All card fits here on PHercParis4 include the shell loss.
 
 **How to read the sample settings.** The default inputs labeled “more fiber samples” use 16,500 and the fitter's own loss weight. The default inputs with both kinds of strings use 33,000 and weight 40. The matched control labeled “at twice the weight” uses 33,000 and 40 without our strings. “Twice” compares with weight 20 for tracks and our strings. The short control with tracks, winding model and traced fibers labeled “more fiber samples” also uses 33,000 and 40. All these runs at 33,000 set minimum point spacing and track exclusion to zero. See the [settings files](evidence/settings).
 

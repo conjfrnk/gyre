@@ -1,0 +1,74 @@
+{
+ "scroll": "PHerc1447",
+ "straight distance": {
+  "all lines": {
+   "divided by 16 voxels": 0.6494,
+   "with the best divisor": 0.6532,
+   "best divisor, voxels": 15.6
+  },
+  "over one sheet": {
+   "divided by 16 voxels": 0.9605,
+   "with the best divisor": 0.9794,
+   "best divisor, voxels": 19.9
+  },
+  "over 4 sheets or more": {
+   "divided by 16 voxels": 0.4787,
+   "with the best divisor": 0.4787,
+   "best divisor, voxels": 16.0
+  }
+ },
+ "stretched": {
+  "without": {
+   "score": 0.4719,
+   "factor": 0.77
+  },
+  "with": {
+   "score": 0.896,
+   "factor": 1.0
+  },
+  "default": {
+   "score": 0.4855,
+   "factor": 0.78
+  },
+  "usual": {
+   "score": 0.4797,
+   "factor": 0.78
+  }
+ },
+ "our fit as it is over the best stretched one without our strings": 0.4105,
+ "our fit stretched over the same": 0.4105,
+ "turns for one sheet": {
+  "without": 1.388,
+  "with": 1.003,
+  "default": 1.365,
+  "usual": 1.387
+ },
+ "lines over 4 sheets or more": {
+  "lines": 62301,
+  "pairs of patches": 46,
+  "right": {
+   "without": 3183,
+   "with": 55985,
+   "default": 2991,
+   "usual": 3065,
+   "even spiral, read like a fit": 24395,
+   "straight distance": 29826
+  },
+  "score": {
+   "without": 0.0511,
+   "with": 0.8986,
+   "default": 0.048,
+   "usual": 0.0492,
+   "even spiral, read like a fit": 0.3916,
+   "straight distance": 0.4787
+  },
+  "with the same weight for every pair of patches": {
+   "without": 0.046,
+   "with": 0.776,
+   "default": 0.043,
+   "usual": 0.044,
+   "even spiral, read like a fit": 0.445,
+   "straight distance": 0.507
+  }
+ }
+}

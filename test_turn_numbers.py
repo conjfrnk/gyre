@@ -53,6 +53,34 @@ def on_spiral(height, turn, angle):
     return np.column_stack([height, CENTER + far * down, CENTER + far * right])
 
 
+def flat(folder, center, places, thick, face):
+    """Writes the scan of flat sheets side by side, 256 voxels a side, its prediction and a center
+    line at center (y, x). Every sheet is thick voxels thick, and its first face voxels are
+    predicted."""
+    scan = np.full((256,) * 3, 60, np.uint8)
+    faces = np.zeros_like(scan)
+    for x in places:
+        scan[:, 10:246, x : x + thick] = 150
+        faces[:, 10:246, x : x + face] = 255
+    store(folder / "scan", 0, scan, 128)
+    store(folder / "faces", 0, faces, 128)
+    line = [dict(zip("zyx", (z, *center))) for z in (0, 300)]
+    (folder / "center.json").write_text(json.dumps({"control_points": line}))
+
+
+def run(folder, *more, program=("turn_numbers.py",)):
+    """Runs the command on such a scan. (The finished process, what it wrote to numbers.npz)"""
+    words = [*program, folder / "scan", folder / "faces",
+             "--center", folder / "center.json", "--z", 0, 256, "--level", 0, "--coarse",
+             "--sense", "ACW", "--workers", 4, "--out", folder / "out", *more]
+    done = subprocess.run([sys.executable, "-B", *map(str, words)], cwd=HERE,
+                          capture_output=True, text=True)
+    if not (folder / "out/numbers.npz").exists():
+        raise AssertionError(done.stderr)
+    with np.load(folder / "out/numbers.npz") as found:
+        return done, dict(found)
+
+
 def straight():
     """The Spiral around a center line that does not bend."""
     return network.Spiral(np.array([[0, CENTER, CENTER], [1000, CENTER, CENTER]]), "ACW")
@@ -752,6 +780,44 @@ class Command(unittest.TestCase):
                     turn_numbers.main()
             self.assertFalse(any(file.exists() for file in files))
 
+    def test_too_few_layers(self):
+        """Without a string there is nothing for the fit. The command says so and ends with an
+        error, but only when the numbers are complete, with the marks firm unless --no-firm."""
+        with tempfile.TemporaryDirectory() as name:
+            folder = pathlib.Path(name)
+            flat(folder, center=(80, 85), places=(115, 131, 147), thick=8, face=3)
+            runs = [run(folder), run(folder, "--no-firm")]
+            self.assertFalse((folder / "out/relative_windings.json").exists())
+        for done, _ in runs:
+            self.assertEqual(done.returncode, 1, done.stderr)
+            self.assertIn("Too few layers hang together", done.stderr)
+        full, short = (found for _, found in runs)
+        self.assertEqual(full.keys() - short.keys(), {"firm"})
+        self.assertEqual(full["firm"].shape, full["number"].shape)
+        for key, value in short.items():
+            np.testing.assert_array_equal(full[key], value)
+
+    def test_stop_at_the_marks(self):
+        """The marks firm can take hours. When they begin, all the rest is written, so a stop then
+        loses only them."""
+        stop = """import sure, turn_numbers
+def room(*_): raise SystemExit("stopped at the marks")
+sure.room = room
+turn_numbers.main()"""
+        with tempfile.TemporaryDirectory() as name:
+            folder = pathlib.Path(name)
+            flat(folder, center=(120, 5), places=range(160, 221, 10), thick=4, face=1)
+            strings = folder / "out/relative_windings.json"
+            stopped, before = run(folder, program=("-c", stop))
+            written = strings.read_bytes()
+            done, full = run(folder)
+            self.assertEqual(strings.read_bytes(), written)
+        self.assertIn("stopped at the marks", stopped.stderr)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(full.keys() - before.keys(), {"firm"})
+        for key, value in before.items():
+            np.testing.assert_array_equal(full[key], value)
+
     def test_made_up_scroll(self):
         """Nearly all points of a small scroll with noise get their true number, up to a shift."""
         side = 660
@@ -772,10 +838,16 @@ class Command(unittest.TestCase):
                        str(folder / "faces"), "--center", str(folder / "center.json"), "--z", "0",
                        "256", "--level", "0", "--coarse", "--sense", "ACW", "--workers", "4",
                        "--keep", "--out", str(folder / "out")]
+            subprocess.run([*command, "--no-firm"], check=True)
+            with np.load(folder / "out/numbers.npz") as found:
+                before = dict(found)
+            self.assertNotIn("firm", before)
             subprocess.run(command, check=True)
             with np.load(folder / "out/numbers.npz") as found:
                 points, number, piece = found["points"], found["number"], found["piece"]
                 self.assertEqual(found["firm"].max(), max(sure.LEVELS))
+                for key, value in before.items():  # the marks change nothing else
+                    np.testing.assert_array_equal(found[key], value)
             strings = json.loads((folder / "out/relative_windings.json").read_text())
             self.check_picture(folder)
             store(folder / "other", 0, scan.clip(1, 255).astype(np.uint8), 128)

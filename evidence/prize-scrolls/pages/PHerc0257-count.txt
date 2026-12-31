@@ -1,0 +1,14 @@
+direction: CW by the catalog, {"around": 0, "in": 0, "out": 0, "heights": 0, "longest": 1.046119964768815}, counted as ACW
+last step repeated as CW
+numbers over 79 turns; 76.7% of the points hang together, 75.9% are good enough for the 16100 strings
+PHerc0257: pairs {"taken": 2, "way out unclear": 2, "counts disagree": 15, "odd spacing": 0, "loop does not close": 0}, 2808 lines, sheets apart {"1": 1, "2": 1}, 14.4 voxels a sheet, 0 loops close, 2 groups of patches
+
+PHerc0257: FAILS. 2 pairs, 2808 lines, known 0.747; right of all 0.208, right where known 0.279, pairs mostly right 0.000
+  best round spiral, 15.5 voxels a turn: right of all 0.675, right where ours is known 0.685
+    1 apart: 1447 lines, ours 0.149, round spiral 0.703
+    2 apart: 1361 lines, ours 0.272, round spiral 0.646
+
+PHerc0257 14336 to 14912: 8 of 8 patches, 23868 nodes of 23868 traced, known 0.797
+  ours                 HOLDS right of all 0.683, right where known 0.857, patches at least .9 right 0.00
+  one number for all         right of all 0.797, right where known 1.000, patches at least .9 right 0.00
+  the angle alone            right of all 0.797, right where known 1.000, patches at least .9 right 0.00

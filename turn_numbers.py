@@ -14,7 +14,9 @@ FOLDER gets
   numbers.npz             every point (z, y, x in voxels of the level) with its number, its piece
                           of the network (only numbers of one piece compare), the share of its
                           links that disagree with it and what it would cost at least, up to 12, to
-                          change its number against the largest firm block (sure.py)
+                          change its number against the largest firm block (sure.py). This last
+                          one, firm, comes at the very end and can take hours; everything else is
+                          written before it, and --no-firm leaves it out
   cubes/                  the solved cubes; a run that was stopped goes on from them, but only
                           with the same scan and prediction
   blocks/                 with --keep, the blocks of --level that were read. Cubes overlap, so
@@ -28,6 +30,7 @@ import json
 import multiprocessing
 import os
 import pathlib
+import sys
 import threading
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -258,6 +261,8 @@ def arguments():
     parser.add_argument("--within", type=int, metavar="VOXELS",
                         help="only so far from the center line, up to the next whole blocks")
     parser.add_argument("--keep", action="store_true", help="keep the blocks that were read")
+    parser.add_argument("--no-firm", action="store_true",
+                        help="end when the numbers are written, without the marks firm")
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     parser.add_argument("--out", type=pathlib.Path, required=True)
     given = parser.parse_args()
@@ -414,18 +419,29 @@ def main():
     piece, doubt = network.pieces(links), disagreeing(links, off)
     main_piece = piece == np.bincount(piece).argmax()
     good = main_piece & (doubt <= BROKEN)
-    firm, _ = sure.firmness(sure.blocks(sure.room(len(number), number, parts, flow)), main_piece)
     strings = windings(links.points, number, good, spiral)
+    result = {"points": links.points, "number": number, "piece": piece, "disagreeing": doubt}
     with whole(given.out / "numbers.npz") as half:
-        np.savez_compressed(half, points=links.points, number=number, piece=piece,
-                            disagreeing=doubt, firm=firm)
-    if not strings["collections"]:
-        raise SystemExit("Too few layers hang together for a string; there is nothing for the fit")
-    with whole(given.out / "relative_windings.json") as half:
-        half.write(json.dumps(strings, allow_nan=False).encode())
-    turns = np.ptp(number[main_piece]) + 1
-    print(f"numbers over {turns} turns; {main_piece.mean():.1%} of the points hang together, "
-          f"{good.mean():.1%} are good enough for the {len(strings['collections'])} strings")
+        np.savez_compressed(half, **result)
+    if strings["collections"]:
+        with whole(given.out / "relative_windings.json") as half:
+            half.write(json.dumps(strings, allow_nan=False).encode())
+        turns = np.ptp(number[main_piece]) + 1
+        print(f"numbers over {turns} turns; {main_piece.mean():.1%} of the points hang together, "
+              f"{good.mean():.1%} are good enough for the {len(strings['collections'])} strings",
+              flush=True)
+    else:
+        print("Too few layers hang together for a string; there is nothing for the fit",
+              file=sys.stderr, flush=True)
+    if not given.no_firm:
+        print("All of it is written. The marks firm come last, in hours at worst; to stop here "
+              "loses only them", flush=True)
+        left = sure.room(len(number), number, parts, flow)
+        firm, _ = sure.firmness(sure.blocks(left), main_piece)
+        with whole(given.out / "numbers.npz") as half:
+            np.savez_compressed(half, **result, firm=firm)
+    if not strings["collections"]:  # only now, so that numbers.npz is complete
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

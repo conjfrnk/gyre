@@ -1,0 +1,16 @@
+direction: ACW, {"around": 25, "in": 23, "out": 2, "heights": 25, "longest": 1.5209442514066374}, counted as CW
+last step repeated as ACW
+numbers over 99 turns; 94.8% of the points hang together, 94.2% are good enough for the 20510 strings
+PHerc1447-w ACW: FAILS, 330291 nodes
+  ours: right of all 0.368, right where ours is known 0.643
+    w058: 1.01 turns, known 0.469, right 0.304, most common number is off by +0
+    w060: 1.00 turns, known 0.656, right 0.456, most common number is off by +0
+    w062: 1.00 turns, known 0.588, right 0.343, most common number is off by +0
+  round spiral, 59.5 voxels a turn: right of all 0.080, right where ours is known 0.097
+    w058: 1.01 turns, known 1.000, right 0.106, most common number is off by +0
+    w060: 1.00 turns, known 1.000, right 0.073, most common number is off by -1
+    w062: 1.00 turns, known 1.000, right 0.063, most common number is off by -3
+  the names alone: right of all 0.637, right where ours is known 0.710
+    w058: 1.01 turns, known 1.000, right 0.635, most common number is off by +0
+    w060: 1.00 turns, known 1.000, right 0.635, most common number is off by +0
+    w062: 1.00 turns, known 1.000, right 0.640, most common number is off by +0

@@ -1,0 +1,142 @@
+{
+ "scroll": "PHerc0358",
+ "fitted on": "a rented card",
+ "direction": "ACW, by the public catalog",
+ "slices": [
+  3840,
+  4416
+ ],
+ "patches": 29,
+ "pairs of patches": 30,
+ "lines": 56457,
+ "fits": {
+  "without": {
+   "right": 20357,
+   "score": 0.3606,
+   "by sheets apart": {
+    "1": 0.786,
+    "2": 0.243,
+    "3": 0.306,
+    "4": 0.011,
+    "5": 0.001,
+    "6": 0.0
+   },
+   "pairs mostly right": 0.567,
+   "patch nodes on the usual turn": 0.929
+  },
+  "with": {
+   "right": 31279,
+   "score": 0.554,
+   "by sheets apart": {
+    "1": 0.729,
+    "2": 0.31,
+    "3": 0.377,
+    "4": 0.72,
+    "5": 0.572,
+    "6": 0.194
+   },
+   "pairs mostly right": 0.667,
+   "patch nodes on the usual turn": 0.968
+  },
+  "default": {
+   "right": 20713,
+   "score": 0.3669,
+   "by sheets apart": {
+    "1": 0.791,
+    "2": 0.279,
+    "3": 0.269,
+    "4": 0.01,
+    "5": 0.001,
+    "6": 0.0
+   },
+   "pairs mostly right": 0.6,
+   "patch nodes on the usual turn": 0.925
+  },
+  "usual": {
+   "right": 20817,
+   "score": 0.3687,
+   "by sheets apart": {
+    "1": 0.803,
+    "2": 0.26,
+    "3": 0.285,
+    "4": 0.01,
+    "5": 0.001,
+    "6": 0.0
+   },
+   "pairs mostly right": 0.6,
+   "patch nodes on the usual turn": 0.928
+  }
+ },
+ "beside": {
+  "our numbers alone": {
+   "right": 20816,
+   "score": 0.3687,
+   "by sheets apart": {
+    "1": 0.368,
+    "2": 0.394,
+    "3": 0.167,
+    "4": 0.689,
+    "5": 0.378,
+    "6": 0.009
+   },
+   "pairs mostly right": 0.567,
+   "known": 0.778
+  },
+  "even spiral, read like a fit": {
+   "right": 37710,
+   "score": 0.6679,
+   "by sheets apart": {
+    "1": 0.89,
+    "2": 0.48,
+    "3": 0.406,
+    "4": 0.652,
+    "5": 0.598,
+    "6": 0.453
+   },
+   "pairs mostly right": 0.667,
+   "voxels a turn": 13.0
+  },
+  "even spiral, in whole numbers": {
+   "right": 33233,
+   "score": 0.5886,
+   "by sheets apart": {
+    "1": 0.748,
+    "2": 0.487,
+    "3": 0.367,
+    "4": 0.54,
+    "5": 0.521,
+    "6": 0.466
+   },
+   "pairs mostly right": 0.6,
+   "voxels a turn": 12.5
+  }
+ },
+ "gain of our strings over": {
+  "without": {
+   "score": 0.1935,
+   "95% of the draws": [
+    0.06,
+    0.344
+   ],
+   "with the same weight for every pair of patches": 0.165
+  },
+  "default": {
+   "score": 0.1872,
+   "95% of the draws": [
+    0.052,
+    0.34
+   ],
+   "with the same weight for every pair of patches": 0.161
+  },
+  "usual": {
+   "score": 0.1853,
+   "95% of the draws": [
+    0.048,
+    0.339
+   ],
+   "with the same weight for every pair of patches": 0.16
+  }
+ },
+ "by rule 5 our strings": "help",
+ "by rule 5 against the best without them, usual": "help"
+}

@@ -1,0 +1,102 @@
+{
+ "scroll": "PHerc1447",
+ "lines": 162066,
+ "start 1, on a rented card": {
+  "with": {
+   "right": 145212,
+   "score": 0.896,
+   "by sheets apart": {
+    "1": 0.914,
+    "2": 0.886,
+    "3": 0.887,
+    "4": 0.913,
+    "5": 0.865,
+    "6": 0.923,
+    "7": 0.923,
+    "8": 0.99
+   },
+   "pairs mostly right": 0.955
+  },
+  "usual": {
+   "right": 43306,
+   "score": 0.2672,
+   "by sheets apart": {
+    "1": 0.638,
+    "2": 0.318,
+    "3": 0.296,
+    "4": 0.074,
+    "5": 0.035,
+    "6": 0.001,
+    "7": 0.002,
+    "8": 0.0
+   },
+   "pairs mostly right": 0.301
+  },
+  "gain of our strings": {
+   "score": 0.6288,
+   "95% of the draws": [
+    0.545,
+    0.704
+   ],
+   "with the same weight for every pair of patches": 0.548
+  }
+ },
+ "start 2, on a Mac": {
+  "with-2": {
+   "right": 144661,
+   "score": 0.8926,
+   "by sheets apart": {
+    "1": 0.911,
+    "2": 0.882,
+    "3": 0.884,
+    "4": 0.907,
+    "5": 0.862,
+    "6": 0.935,
+    "7": 0.926,
+    "8": 0.974
+   },
+   "pairs mostly right": 0.955
+  },
+  "usual-2": {
+   "right": 45184,
+   "score": 0.2788,
+   "by sheets apart": {
+    "1": 0.651,
+    "2": 0.325,
+    "3": 0.31,
+    "4": 0.098,
+    "5": 0.039,
+    "6": 0.001,
+    "7": 0.001,
+    "8": 0.0
+   },
+   "pairs mostly right": 0.295
+  },
+  "gain of our strings": {
+   "score": 0.6138,
+   "95% of the draws": [
+    0.529,
+    0.691
+   ],
+   "with the same weight for every pair of patches": 0.539
+  }
+ },
+ "saves of start 2": {
+  "with-2": {
+   "completed_iterations": 3000,
+   "optimizer_random_seed": 2,
+   "began": "2026-12-30 15:26:50 -0500",
+   "save written": "2026-12-30 16:53:44 -0500",
+   "SHA-256 of the save": "cc3bb06454c79da8734266fc3bd18b714d2f3c08c4563440f294dca3b1002397",
+   "SHA-256 of its turns": "440f4f36424144a383df3887f4a1844463247ce2a4998ebee85985f0ddd0668f"
+  },
+  "usual-2": {
+   "completed_iterations": 3000,
+   "optimizer_random_seed": 2,
+   "began": "2026-12-30 16:53:49 -0500",
+   "save written": "2026-12-30 18:04:06 -0500",
+   "SHA-256 of the save": "c2e977d35dc7fc86ffabb1c40fa7b4b7013d88699f978daa71dca6950d3c1b8f",
+   "SHA-256 of its turns": "a250cecb1b38d9ff61ec6658e2778017cfefcb002fe23bd2d4b76054038a91d4"
+  }
+ }
+}

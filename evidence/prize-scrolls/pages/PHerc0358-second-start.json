@@ -1,0 +1,94 @@
+{
+ "scroll": "PHerc0358",
+ "lines": 56457,
+ "start 1, on a rented card": {
+  "with": {
+   "right": 31279,
+   "score": 0.554,
+   "by sheets apart": {
+    "1": 0.729,
+    "2": 0.31,
+    "3": 0.377,
+    "4": 0.72,
+    "5": 0.572,
+    "6": 0.194
+   },
+   "pairs mostly right": 0.667
+  },
+  "usual": {
+   "right": 20817,
+   "score": 0.3687,
+   "by sheets apart": {
+    "1": 0.803,
+    "2": 0.26,
+    "3": 0.285,
+    "4": 0.01,
+    "5": 0.001,
+    "6": 0.0
+   },
+   "pairs mostly right": 0.6
+  },
+  "gain of our strings": {
+   "score": 0.1853,
+   "95% of the draws": [
+    0.048,
+    0.339
+   ],
+   "with the same weight for every pair of patches": 0.16
+  }
+ },
+ "start 2, on a Mac": {
+  "with-2": {
+   "right": 31783,
+   "score": 0.563,
+   "by sheets apart": {
+    "1": 0.723,
+    "2": 0.291,
+    "3": 0.322,
+    "4": 0.751,
+    "5": 0.618,
+    "6": 0.263
+   },
+   "pairs mostly right": 0.667
+  },
+  "usual-2": {
+   "right": 20247,
+   "score": 0.3586,
+   "by sheets apart": {
+    "1": 0.791,
+    "2": 0.228,
+    "3": 0.268,
+    "4": 0.019,
+    "5": 0.002,
+    "6": 0.0
+   },
+   "pairs mostly right": 0.567
+  },
+  "gain of our strings": {
+   "score": 0.2043,
+   "95% of the draws": [
+    0.061,
+    0.363
+   ],
+   "with the same weight for every pair of patches": 0.175
+  }
+ },
+ "saves of start 2": {
+  "with-2": {
+   "completed_iterations": 3000,
+   "optimizer_random_seed": 2,
+   "began": "2026-12-30 18:10:57 -0500",
+   "save written": "2026-12-30 19:09:26 -0500",
+   "SHA-256 of the save": "3480d2d8f18a2f251ced56e7c90efd7f80e8a572ef0f28f649dfee35a3792b48",
+   "SHA-256 of its turns": "b49dde1a5bcdd9c9df86a07f22a67750988e2b0a7f69b3da519847a8537b724a"
+  },
+  "usual-2": {
+   "completed_iterations": 3000,
+   "optimizer_random_seed": 2,
+   "began": "2026-12-30 19:09:30 -0500",
+   "save written": "2026-12-30 19:55:13 -0500",
+   "SHA-256 of the save": "08cd5794d0b7022f2386daa3f352750019d9dde5be1ed4e0df987abf273976d0",
+   "SHA-256 of its turns": "1874087c519598ccbbe5f0e64b63f3219b485bf5bb7d01a463db60a5f40793cc"
+  }
+ }
+}

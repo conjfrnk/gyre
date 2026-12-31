@@ -14,11 +14,12 @@ The marks, the traced fibers and the sheet points in `points.npz` come from the 
 | `settings/` | What each kind of fit changes in the defaults of `fit_spiral.py`. Between random starts only `optimizer_random_seed` changes |
 | `grade_fit.py` | Grades a PHercParis4 checkpoint on the original marks and fiber points. The 48 new marks are scored from stored turns by `check_tables.py`. |
 | [`check_fit.py`](../README.md#check-the-fit-afterward) | Flags possible slips by comparing a finished fit with the numbers, sector by sector, without marks. Either side can be wrong. |
+| [`prize-scrolls/`](prize-scrolls) | Eleven more scrolls of the Grand Prize, December 30: the scores of our counts, and seven scrolls with four fits each, two of them with a second start of two fits. `check_prize_scrolls.py` works out the line scores of the seven scrolls again. For the count pages and settings it only checks that they are there |
 | `section.py`, `team_inputs.py` | Prepare inputs for four scrolls and print one command for each supported settings file. PHerc1667 has scores and settings only. |
 
 Each fit has a label, a spacing factor, a step count and a start. **The main comparison ran on one rented NVIDIA RTX PRO 6000 with 96 GB.** We have 90 fits of 3,000 steps and 37 of 30,000 on that card. “Held at the shell” means the outer shell loss was on. Only PHercParis4 has a shell file. The 23 M1 Max fits labeled “on a Mac” include 21 at 3,000 steps and two at 10,000. Of the 14 Mac fits on PHercParis4, 12 ran without the shell loss. The main README tables use only the card fits.
 
-The archive contains 150 finished fits on these sections. Fits on other sections where we tried settings are outside this archive.
+The archive contains 150 finished fits on the first five scrolls and 28 in `prize-scrolls/`, made in one hour on another rented card of the same kind. Fits on other sections where we tried settings are outside this archive.
 
 ## Three ways to check, from seconds to hours
 
@@ -73,5 +74,10 @@ For the corrected labels we subtract one from w042 through w059, except that we 
 | Tracks, winding model and fibers together | December 28, 3:15 pm, after the first short fits were graded and before any long one was | December 28, by 6:31 pm. Without our numbers they scored .65 on the marks in short fits and .63 in the long fit. |
 | Controls with other labels at our points and with more samples or weight | December 28, 3:33 pm, before the first of them | December 28, 7:20 pm. Labels from the fit with tracks gave no gain on the 286 marks. Extra fiber samples helped the default inputs. |
 | PHerc1667 | [TESTS.md](../TESTS.md#the-published-sheet-of-pherc1667) gives the rules for the numbers and the fits. | In start 1 at 30,000 steps the fit scored .56 with tracks and .91 with tracks and our strings. |
+| Our counts alone on eleven more Grand Prize scrolls | December 30, final at 3:10 am after three repairs of the judges, before the first score | December 30, 3:11 am to 2:14 pm: five held, six failed |
+| The direction from the public catalog where our lines do not give it | December 30, 10:53 am, **after seven of these scores** and before any fit on these scrolls was graded | It let in three of the seven scrolls that were fitted. All three gained. |
+| Fits on seven of these scrolls | December 30, 8:38 am, before any of these fits, with three of the counts already scored. At 11:36 am we added two fits with other spacing factors. | December 30, 12:16 pm to 3:08 pm: six gained, PHerc0813 lost. Without the change in the row above it would have been three of four, and we had asked for at least four. |
+| A second start on PHerc1447 and PHerc0358, for the fit with our strings and the best one without | December 30, 3:21 pm, after the scores of the first starts and before these fits began. It changes no verdict. | December 30, 6:04 pm and 7:55 pm: gains of .614 and .204, after .629 and .185 |
+| PHerc0211 with tracks alone and other spacing factors | December 30, 11:52 am: a score above .70 would have called for more starts | December 30, 1:32 pm and 2:38 pm: .55 with .25 and .56 with .17 |
 
 Times are US Eastern. The dates of the rules come from private notes. We initially used .2206 on PHercParis4 without the outer shell loss. We corrected the settings and repeated the main comparisons with the loss on. We also replaced a rounded fiber score with an exact search, restored the original sheet labels for the “as published” check and removed a fiber measure dominated by one fiber. The changes to the strings and the check on PHerc0332 are described in [TESTS.md](../TESTS.md). On December 29 we corrected the count of the turns along the two traced sheets of PHerc0332. That changed 292 of the 93,552 stored places of every fit there and raised the scores by less than .003 ([why](../TESTS.md#a-third-scroll)).
