@@ -101,6 +101,42 @@ We took the places of PHerc1667 where the published ink map shows ink on 5 to 30
 
 The twelve places are [on the main page](README.md#is-the-ink-still-there).
 
+### The page of PHerc0211
+
+In November 2026 a page of PHerc0211 was published that people have read in part. Its author unrolled it with a spiral fit and refined it by hand. Slices 8384 to 8960 cut a strip out of it, 56 mm long, 5.4 mm high, 3.1 cm². It holds 43% of the ink in the published map of this page (above 128 of 255): most of one line and the upper part of the next. We ran Gyre on this section and asked how well our sheet carries the published ink.
+
+**How the sheet was made.** Two commands with the public files, nothing else. The scan is 9.362 µm. The center line is the one that the team published.
+
+    data=https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0211
+    name=20250821151803
+    python turn_numbers.py $data/volumes/$name-9.362um-1.2m-113keV-masked.zarr \
+        $data/representations/predictions/surfaces/$name-surface-20260413222639-surface-m7-L0-th0.2.zarr \
+        --center umbilicus.json --z 8384 8960 --level 0 --coarse --sense ACW --no-firm --out numbers
+    python surfaces.py numbers PREDICTION.zarr \
+        --center umbilicus.json --z 8384 8960 --sense ACW --um 9.362 --level 0 --out surfaces
+
+`umbilicus.json` is `representations/umbilicus/20250821151803-umbilicus-20260808112626.json`, and `PREDICTION.zarr` a copy of the prediction on your computer. With the scan and the prediction on the disk, the counts take about half an hour on an M1 Max. They are the ones in [ready-made](ready-made). The surfaces took under four minutes. They have 67 turns and 148 cm². For our run we took the solved cubes and the followed lines of December 28, in a sandbox that could not open the published page. Made again on December 31, the lines gave the same counts, byte for byte, and 70 cubes drawn by lot came out the same.
+
+**This is the last of five sheets of ours.** We had set the test for a spiral fit with our counts, pulled onto the predicted papyrus. It has .94 of the points within 4 voxels and a correlation of .83 on the whole strip. The same fit before the pull has .79 and .66, a fit without our counts .71 and .73, and an older version of this program .90 and .80. When we knew these four, we ran the public programs as they are, once. We show that sheet because anyone can make it. Its correlation is the highest of the five, but on a strip this small .01 or .02 more says nothing.
+
+**The grade.** We cut the scan along the published sheet and along ours, and the public model [reader-v3](https://huggingface.co/domenicor046/reader-v3) read both. The published map comes from the same model. So this compares sheets, not readings. The list of what reader-v3 was trained on does not name this scroll. Where a sheet does not pass, we count the middle value of its own map, which is blank papyrus. On ours that is 5.8% of the strip.
+
+| Slices 8384 to 8960 | The published sheet, read again | **Gyre's sheet** |
+|---|---|---|
+| Our surface within 4 voxels (37 µm) on the right turn | | **.90** |
+| Correlation with the published ink map, on the whole strip | .88 | **.84** |
+| The same where the sheet is there | .88 | **.87** |
+| The same with the layers of the scan in the wrong order | .03 | .06 |
+| Published ink that stands above blank papyrus | .97 | .91 |
+| Published ink above one half, the same limit for both | .69 | .63 |
+
+`python evidence/page-of-PHerc0211/check_page.py` works these numbers out again from the stored values, with NumPy alone. The programs that cut the scan along a sheet, run the model and lay the readings onto the page are not in this repository. “Above blank papyrus” means above the level that 5% of the blank papyrus passes. That is a mild test: 24% of the papyrus that the published map does not count as ink passes it on our sheet, too, and 27% on the published one. So the last row stands beside it.
+
+- **What we took from the page.** The section, because the page lies there, and the winding direction, which the flags in the public catalog give as well. After the sheet was made, the published points gave us the one shift by whole turns that fits best, the same for the whole strip, and its two ends, where we kept up to 128 voxels more. We compared the readings along lines across the published sheet.
+- **Holes.** We bridged them by straight lines before the model read the picture, so a bridge can change what it says close by. Only our own surface can match. In both rows on the share of the ink, ink over a hole of ours counts as lost.
+- **What the counts add here is not shown.** The fit without our counts is one turn off across most of 12 mm of the strip. That is one slip on one strip. It also had another spacing factor than our fit and was pulled onto the papyrus in another way.
+- **What it does not show.** The strip is one and a half turns near the center, where counting is easiest. Further out no page is published, only a few small traced patches near this one, and we have not graded against them. On the held-out section of PHerc1667 and on PHerc0332 our surfaces failed, and at the twelve places above 70% of the ink was there. We read no new text.
+
 ## Other inputs on PHercParis4
 
 **Counting from the center.** The 48 marks lie on one line on slice 15694 of PHercParis4, from turn 16 to 63. At 30,000 steps, tracks alone got 16 right after one shift and 2 without it in each start. Tracks with our strings got 48 and 0. With the default inputs and our strings, all three fits got all 48 right without a shift. With the same inputs and settings but without our strings, each of the three got 19 after one shift and none without it. In separate runs of 3,000 steps with the default inputs and our strings the median count was about three turns low.
@@ -131,6 +167,8 @@ In both tables the first three scores are for 3,000 steps and the last three for
 | **tracks, winding model, machine traces and both kinds of strings** | .94 | 1.00 | .89 | .94 | 1.00 | .88 |
 
 **Why two kinds of strings?** Strings that go outward tell the fit how far apart the layers are. Strings around the scroll tie one side to the other. We added them after seeing a slip here. With tracks at 30,000 steps, start 1, the fit scored .66 on fiber points with outward strings alone and .86 with both kinds. The marks stayed at .93. [What changed](#strings-that-go-around)
+
+**Does a stronger weight for the spacing do the same?** [turncount](https://github.com/YKZidan/turncount) proposes to raise the fitter's `loss_weight_dense_spacing` from 12, and [PatchTies](https://github.com/mikulrai/PatchTies) reports that 150 puts more than 92% of 1,244 marked pairs right on slices 8500 to 9000 of this scroll, without links. We had not tried it. On December 31 we wrote down what each outcome would change here, then ran two fits of 3,000 steps with 150 and without our strings, both from start 1. The default inputs at 16,500 have .79 of the marks and .58 of the fibers. With 12 the same start has .85 and .59. The default inputs as they are have .72 and .33, and .69 and .27 with 12. So the stronger weight helped at the default samples and hurt at 16,500, and both stay below the .82 above. Each is one short fit, and we scored single marks on other slices than theirs, so this does not test their result. These two fits are not in the evidence folder.
 
 **How much can a change of scale explain?** For each fit we chose the multiplier that scored highest on the 286 marks themselves, then used it on all three measures. This is a check after fitting. At 30,000 steps the mean for the default inputs at 16,500 goes from .82 to .89. For the default inputs with our strings it rounds to .96 both times. The matched control goes from .71 to .83.
 
@@ -285,7 +323,7 @@ PHerc1667 was unrolled completely in 2026. The reference sheet runs from the rim
 
 Counting took 8.5 minutes on an M1 Max. **It is wrong at the rim:** on the four outermost turns that have more than a few points 0, .02, .62 and .61 of them are right. From the seventh turn on, counted from outside, every turn has at least .87.
 
-Three things favor us here, or may. No surface prediction is published for this scroll, so we made one with the team's released model m7. Which scrolls it learned from is not published, so read the grades as if it had seen this one. No center line is published, so we took the middle of the published sheet itself, where otherwise a person draws one. And points of the sheet that run through air, where the scan has no papyrus, do not count.
+Three things favor us here, or may. No surface prediction is published for this scroll, so we made one with the team's released model m7. Its public page names no training scrolls, so read the grades as if it had seen this one. No center line is published, so we took the middle of the published sheet itself, where otherwise a person draws one. And points of the sheet that run through air, where the scan has no papyrus, do not count.
 
 **In the fit.** We asked for a gain of at least .05 in the mean of three short starts and in the long fit, start 1. The table averages three starts at 3,000 steps and two at 30,000. Parentheses give each start with tracks alone where they differ. [Every start](#the-fits-one-by-one) is listed below.
 
@@ -326,7 +364,7 @@ PHerc0211 is eligible for the 2027 Grand Prize. It has the m7 prediction only an
 
 **With other spacing factors.** Both sides of this table used the factor from our strings, .0896. On December 30 we ran the fit alone again with two others, start 1, 3,000 steps, on a Mac. The fitter's own .25 gave .55 and .17 gave .56. With ours the card had given .59, .59 and .47 in its three starts. One start for each factor cannot show small differences.
 
-This is one sheet, near the center. Nobody has published another one here, so further out only the number of turns could be checked, not which turn is which: against a plain count of the bright layers in the scan, ring by ring from 200 to 2,700 voxels, it is within 6% in nine of ten rings and 13% too low in one.
+This is one sheet, near the center. Apart from a few small traced patches nobody has published another one here, so further out only the number of turns could be checked, not which turn is which: against a plain count of the bright layers in the scan, ring by ring from 200 to 2,700 voxels, it is within 6% in nine of ten rings and 13% too low in one.
 
 ## Seven more scrolls of the Grand Prize, in the fit
 
